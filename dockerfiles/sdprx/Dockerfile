@@ -1,12 +1,23 @@
-FROM continuumio/miniconda3
+# chiomab/sdprx - SDPRX with every input pinned, so a rebuild gives the same software.
+#   base image : continuumio/miniconda3:25.1.1-2 by digest (the base of the published v1.1 image)
+#   apt        : Debian snapshot archive at 20250425 (the date the published v1.1 apt layer was built)
+#   conda      : explicit lock files with md5 (base env and sdprx_env == those in the published v1.1 image)
+#   SDPRX      : eldronzhou/SDPRX at a fixed commit (the code in the published v1.1 image)
+#   plink      : 1.9 release 20241013
+# Test/example data is not kept in the image.
+FROM continuumio/miniconda3:25.1.1-2@sha256:0c1494093f919a36ba4cf543abf5e2e426deb3e8aa61c9d4074bcc267d264fe5
+ARG SDPRX_COMMIT=0c077cf5679d746aa353a5c80e334e9bc2051799
 
 LABEL maintainer="Chioma <chiomabonyido@gmail.com>"
+LABEL sdprx.commit="${SDPRX_COMMIT}"
 
 # Set environment variable for non-interactive installation
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Update and install essential system libraries and Python
-RUN apt-get update && apt-get install -y --no-install-recommends \
+ARG APT_SNAPSHOT=20250425T150000Z
+RUN sed -i "s|URIs: http://deb.debian.org/debian-security|URIs: http://snapshot.debian.org/archive/debian-security/${APT_SNAPSHOT}|; s|URIs: http://deb.debian.org/debian$|URIs: http://snapshot.debian.org/archive/debian/${APT_SNAPSHOT}|" /etc/apt/sources.list.d/debian.sources
+RUN apt-get -o Acquire::Check-Valid-Until=false update && apt-get install -y --no-install-recommends \
     wget \
     unzip \
     libcurl4-openssl-dev \
@@ -19,14 +30,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Download and install Plink
 RUN wget https://s3.amazonaws.com/plink1-assets/plink_linux_x86_64_20241013.zip \
-    && unzip plink_linux_x86_64_20241013.zip \
+    && unzip plink_linux_x86_64_20241013.zip plink \
     && mv plink /usr/local/bin/ \
     && rm plink_linux_x86_64_20241013.zip
 
-# Install mamba and create Conda environment with Python 3 + requested packages
-RUN conda install -y -n base -c conda-forge mamba && \
-    mamba create -y -n sdprx_env -c conda-forge python=3 numpy scipy pandas=1.1.5 joblib && \
-    conda clean -afy
+# Conda environments from explicit lock files (exact builds + md5): base (conda/mamba as in v1.1) and sdprx_env
+# (Python 3.9.22, numpy 1.26.4, scipy 1.13.1, pandas 1.1.5, joblib 1.4.2).
+COPY conda_base.lock.txt sdprx_env.lock.txt /tmp/
+RUN conda install -y -n base --file /tmp/conda_base.lock.txt && \
+    conda create -y -n sdprx_env --file /tmp/sdprx_env.lock.txt && \
+    conda clean -afy && rm /tmp/conda_base.lock.txt /tmp/sdprx_env.lock.txt
 
 # Add non-root user
 RUN useradd -m -s /bin/bash user
@@ -40,10 +53,10 @@ RUN echo ". /opt/conda/etc/profile.d/conda.sh" >> /home/user/.bashrc && \
 WORKDIR /sdprx
 
 # Download sdprx zipped file
-RUN wget -O sdprx.zip https://github.com/eldronzhou/SDPRX/archive/refs/heads/main.zip \
+RUN wget -O sdprx.zip https://github.com/eldronzhou/SDPRX/archive/${SDPRX_COMMIT}.zip \
     && unzip sdprx.zip \
-    && mv SDPRX-main/* ./ \
-    && rm -rf SDPRX-main sdprx.zip ./test
+    && mv SDPRX-${SDPRX_COMMIT}/* ./ \
+    && rm -rf SDPRX-${SDPRX_COMMIT} sdprx.zip ./test
 
 # Make Python script executable
 RUN chmod +x SDPRX.py
