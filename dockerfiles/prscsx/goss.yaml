@@ -1,4 +1,4 @@
-# goss spec - chiomab/prscsx:v1.3 internal dependency validation
+# goss spec - chiomab/prscsx:v1.4 internal dependency validation
 file:
   /usr/local/bin/prscsx-help:
     exists: true
