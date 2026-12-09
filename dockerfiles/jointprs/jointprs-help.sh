@@ -1,5 +1,5 @@
 #!/bin/sh
-# /usr/local/bin/jointprs-help - usage helper (default CMD of chiomab/jointprs:v1.1)
+# /usr/local/bin/jointprs-help - usage helper (default CMD of chiomab/jointprs:v1.2)
 # Description/inputs quoted verbatim from the JointPRS README (github.com/LeqiXu/JointPRS).
 cat <<'EOF'
 ==================================================================
@@ -53,7 +53,7 @@ RUN - JointPRS-auto  (example from the JointPRS README)
 EXAMPLE  (bind-mount your data; single chromosome)
   docker run --rm \
     -v /path/sumstats:/in -v /path/ldref:/ref -v "$PWD/out":/out \
-    chiomab/jointprs:v1.1 \
+    chiomab/jointprs:v1.2 \
     python /jointprs/JointPRS.py \
       --ref_dir=/ref --bim_prefix=/ref/target \
       --pop=EUR,AFR --rho_cons=1,1 \
@@ -62,10 +62,10 @@ EXAMPLE  (bind-mount your data; single chromosome)
       --out_dir=/out --out_name=JointPRS_auto_EUR_AFR_11
 
 SELF-CHECK (verify the image's internal dependencies)
-  docker run --rm chiomab/jointprs:v1.1 goss -g /goss.yaml validate
+  docker run --rm chiomab/jointprs:v1.2 goss -g /goss.yaml validate
 
 TOOL      JointPRS  ·  https://github.com/LeqiXu/JointPRS  ·  Python 3.8, plink2
-IMAGE     chiomab/jointprs:v1.1
+IMAGE     chiomab/jointprs:v1.2
 MAINTAINER  Chioma Oselu  <chiomabonyido@gmail.com>  - questions / issues
 ==================================================================
 EOF
