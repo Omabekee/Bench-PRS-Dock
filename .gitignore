@@ -10,6 +10,10 @@
 *.pheno
 *.fam
 *.bed
+# LDetect LD-block files (MIT, see dockerfiles/xpass/LDETECT_LICENSE.txt) are not genotype data
+!dockerfiles/xpass/AFR_fourier_ls-all.bed
+!dockerfiles/xpass/EUR_fourier_ls-all.bed
+!dockerfiles/xpass/EAS_fourier_ls-all.bed
 *.bim
 scored_profiles/
 **/scored_profiles/

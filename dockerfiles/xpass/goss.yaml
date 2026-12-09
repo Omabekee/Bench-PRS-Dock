@@ -1,4 +1,4 @@
-# goss spec - chiomab/xpass:v1.4 internal dependency validation (serves XPASS + XPASS+)
+# goss spec - chiomab/xpass:v1.5 internal dependency validation (serves XPASS + XPASS+)
 file:
   /usr/local/bin/xpass-help:
     exists: true
@@ -10,12 +10,27 @@ file:
   /usr/local/bin/plink:
     exists: true
     filetype: file
+  # LDetect hg19 LD blocks (AFR is the LDetect AFR file, not a copy of EUR)
+  /usr/local/lib/R/site-library/XPASS/extdata/AFR_fourier_ls-all.bed:
+    exists: true
+    sha256: 538cbc7d33ef1238774bb313589906a1c81b5fb414d35fcd6269ab550887ffea
+  /usr/local/lib/R/site-library/XPASS/extdata/EUR_fourier_ls-all.bed:
+    exists: true
+    sha256: b6cb0a108b88bc56d4a4b19f3e5c5a4b75562e346d0e096d286c228d4d6a1561
+  /usr/local/lib/R/site-library/XPASS/extdata/EAS_fourier_ls-all.bed:
+    exists: true
+    sha256: 7b2f7ad8b15e586af4d0c1e2a9c8db758c95ae4b0f9b940ae13838ebe0793655
   /usr/local/bin/goss:
     exists: true
     mode: "0755"
     filetype: file
 
 command:
+  # XPASS reads 2583 AFR blocks (EUR has 1703)
+  "Rscript -e 'cat(nrow(read.table(system.file(\"extdata\",\"AFR_fourier_ls-all.bed\",package=\"XPASS\"),header=TRUE)))'":
+    exit-status: 0
+    stdout:
+      - "2583"
   "R --version":
     exit-status: 0
     stdout:

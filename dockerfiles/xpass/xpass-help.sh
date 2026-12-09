@@ -1,5 +1,5 @@
 #!/bin/sh
-# /usr/local/bin/xpass-help - usage helper (default CMD of chiomab/xpass:v1.4)
+# /usr/local/bin/xpass-help - usage helper (default CMD of chiomab/xpass:v1.5)
 # Description/inputs/outputs quoted from the XPASS README (github.com/YangLabHKUST/XPASS).
 cat <<'EOF'
 ==================================================================
@@ -45,7 +45,7 @@ RUN - native XPASS R API  (example from the XPASS README)
 EXAMPLE  (bind-mount your data; XPASS)
   docker run --rm \
     -v /path/sumstats:/in -v /path/ldref:/ref -v "$PWD/out":/out \
-    chiomab/xpass:v1.4 \
+    chiomab/xpass:v1.5 \
     Rscript /usr/local/bin/run_xpass.R xpass \
       /in/AFR_sumstats.txt /in/EUR_sumstats.txt \
       /ref/AFR_pc_pruned2k /ref/EUR_pc_pruned2k /ref/AFR_pc_pruned2k \
@@ -53,10 +53,10 @@ EXAMPLE  (bind-mount your data; XPASS)
   # XPASS+ : first arg = xpass_plus ; plink_bin = /usr/local/bin/plink
 
 SELF-CHECK (verify the image's internal dependencies)
-  docker run --rm chiomab/xpass:v1.4 goss -g /goss.yaml validate
+  docker run --rm chiomab/xpass:v1.5 goss -g /goss.yaml validate
 
 TOOL      XPASS  ·  https://github.com/YangLabHKUST/XPASS  ·  R 4.1.2, plink 1.9
-IMAGE     chiomab/xpass:v1.4  (serves XPASS + XPASS+)
+IMAGE     chiomab/xpass:v1.5  (serves XPASS + XPASS+)
 MAINTAINER  Chioma Oselu  <chiomabonyido@gmail.com>  - questions / issues
 ==================================================================
 EOF
