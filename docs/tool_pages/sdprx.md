@@ -1,6 +1,6 @@
 # SDPRX
 
-**Image:** `chiomab/sdprx:v1.1`  
+**Image:** `chiomab/sdprx:v1.2`  
 **Method:** Nonparametric Bayesian mixture (cross-population)  
 **Authors:** Geyu Zhou, Tianqi Chen, Hongyu Zhao  
 **GitHub:** https://github.com/eldronzhou/SDPRX  
@@ -20,19 +20,19 @@ SDPRX integrates GWAS summary statistics and LD matrices from two populations to
 
 ## Pull the image
 ```bash
-docker pull chiomab/sdprx:v1.1
+docker pull chiomab/sdprx:v1.2
 ```
 
 ## Usage
 The image bundles an executable usage helper, `sdprx-help.sh` - a usage guide adapted from the tool's original GitHub repository - set as the default command, so it prints when you run the image with no arguments:
 ```bash
-docker run --rm chiomab/sdprx:v1.1
+docker run --rm chiomab/sdprx:v1.2
 ```
 To run SDPRX on your own data, mount your input and output directories and call the tool:
 ```bash
 docker run --rm \
   -v /path/data:/data -v "$PWD/out":/out \
-  chiomab/sdprx:v1.1 \
+  chiomab/sdprx:v1.2 \
   bash -lc 'source /opt/conda/etc/profile.d/conda.sh && conda activate sdprx_env && \
     for c in $(seq 1 22); do python /sdprx/SDPRX.py \
       --ss1 /data/EUR.txt --ss2 /data/AFR.txt --N1 208808 --N2 7472 \
@@ -42,7 +42,7 @@ docker run --rm \
 
 ## Self-check
 ```bash
-docker run --rm chiomab/sdprx:v1.1 goss -g /goss.yaml validate
+docker run --rm chiomab/sdprx:v1.2 goss -g /goss.yaml validate
 ```
 
 ## Citation

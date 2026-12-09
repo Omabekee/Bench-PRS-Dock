@@ -73,15 +73,15 @@ flowchart TD
 
 | Tool | Image | Method | Page |
 |------|-------|--------|------|
-| PRSice-2 | `chiomab/prsice:v1.1` | Clumping + p-value thresholding | [prsice](docs/tool_pages/prsice.md) |
-| PRS-CSx | `chiomab/prscsx:v1.3` | Bayesian continuous shrinkage | [prscsx](docs/tool_pages/prscsx.md) |
-| SDPRX | `chiomab/sdprx:v1.1` | Nonparametric Bayesian mixture | [sdprx](docs/tool_pages/sdprx.md) |
-| TL-PRS | `chiomab/tl-prs:v1.3` | Transfer learning | [tl-prs](docs/tool_pages/tl-prs.md) |
-| XPASS / XPASS+ | `chiomab/xpass:v1.4` | Bayesian hierarchical | [xpass](docs/tool_pages/xpass-xpass_plus.md) |
-| BridgePRS | `chiomab/bridgeprs:v1.6` | Bayesian ridge regression | [bridgeprs](docs/tool_pages/bridgeprs.md) |
-| JointPRS | `chiomab/jointprs:v1.1` | Multi-population Bayesian | [jointprs](docs/tool_pages/jointprs.md) |
+| PRSice-2 | `chiomab/prsice:v1.3` | Clumping + p-value thresholding | [prsice](docs/tool_pages/prsice.md) |
+| PRS-CSx | `chiomab/prscsx:v1.4` | Bayesian continuous shrinkage | [prscsx](docs/tool_pages/prscsx.md) |
+| SDPRX | `chiomab/sdprx:v1.2` | Nonparametric Bayesian mixture | [sdprx](docs/tool_pages/sdprx.md) |
+| TL-PRS | `chiomab/tl-prs:v1.4` | Transfer learning | [tl-prs](docs/tool_pages/tl-prs.md) |
+| XPASS / XPASS+ | `chiomab/xpass:v1.5` | Bayesian hierarchical | [xpass](docs/tool_pages/xpass-xpass_plus.md) |
+| BridgePRS | `chiomab/bridgeprs:v1.7` | Bayesian ridge regression | [bridgeprs](docs/tool_pages/bridgeprs.md) |
+| JointPRS | `chiomab/jointprs:v1.2` | Multi-population Bayesian | [jointprs](docs/tool_pages/jointprs.md) |
 | CT-SLEB | `chiomab/ctsleb:v2.1` | Clump-threshold + empirical Bayes + super-learning | [ctsleb](docs/tool_pages/ctsleb.md) |
-| XP-BLUP | `chiomab/xpblup:v1.1` | Two-component linear mixed model | [xpblup](docs/tool_pages/xpblup.md) |
+| XP-BLUP | `chiomab/xpblup:v1.2` | Two-component linear mixed model | [xpblup](docs/tool_pages/xpblup.md) |
 
 Full details (base image, language, dependencies, digests): [`docs/image_inventory.md`](docs/image_inventory.md).
 
@@ -89,20 +89,20 @@ Full details (base image, language, dependencies, digests): [`docs/image_invento
 
 ```bash
 # pull a tool image
-docker pull chiomab/prsice:v1.1
+docker pull chiomab/prsice:v1.3
 
 # print its usage
-docker run --rm chiomab/prsice:v1.1
+docker run --rm chiomab/prsice:v1.3
 
 # check its internal dependencies
-docker run --rm chiomab/prsice:v1.1 goss -g /goss.yaml validate
+docker run --rm chiomab/prsice:v1.3 goss -g /goss.yaml validate
 ```
 
 The same images work with Apptainer/Singularity on HPC:
 
 ```bash
-apptainer pull docker://chiomab/prsice:v1.1   # builds prsice_v1.1.sif
-apptainer run prsice_v1.1.sif                 # prints usage
+apptainer pull docker://chiomab/prsice:v1.3   # builds prsice_v1.3.sif
+apptainer run prsice_v1.3.sif                 # prints usage
 ```
 
 ## Benchmark results

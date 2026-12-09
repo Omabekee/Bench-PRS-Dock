@@ -7,15 +7,15 @@ internal dependencies. The `RepoDigest` is the immutable content reference - `do
 
 | Tool | Image | Base | Language | Method class | Key dependencies |
 |------|-------|------|----------|--------------|------------------|
-| PRSice-2 | `chiomab/prsice:v1.1` | rocker/r-ver:4.1.2 | C++ / R | Clumping + p-value thresholding (C+T) | data.table, ggplot2, PLINK 1.9 |
-| PRS-CSx | `chiomab/prscsx:v1.3` | python:3.8-slim | Python | Bayesian continuous shrinkage (multi-ancestry) | numpy, scipy, h5py, PLINK 1.9 |
-| SDPRX | `chiomab/sdprx:v1.1` | continuumio/miniconda3 | Python | Nonparametric Bayesian mixture | numpy, scipy, pandas, joblib, PLINK 1.9 |
-| TL-PRS | `chiomab/tl-prs:v1.3` | ubuntu:22.04 (R 4.1.2) | R | Transfer learning | TLPRS, lassosum, data.table, PLINK 1.9 |
-| XPASS / XPASS+ | `chiomab/xpass:v1.4` | ubuntu:22.04 (R 4.1.2) | R | Bayesian hierarchical (shared + population-specific effects) | XPASS, data.table, RhpcBLASctl, ieugwasr, PLINK 1.9 |
-| BridgePRS | `chiomab/bridgeprs:v1.6` | ubuntu:22.04 (R 4.1.2) | R / bash | Bayesian ridge regression (three-stage) | BEDMatrix, glmnet, MASS, data.table, PLINK 1.9 |
-| JointPRS | `chiomab/jointprs:v1.1` | python:3.8-slim | Python | Multi-population Bayesian with genetic correlation | numpy, scipy, h5py, PLINK 2.0 |
+| PRSice-2 | `chiomab/prsice:v1.3` | rocker/r-ver:4.1.2 | C++ / R | Clumping + p-value thresholding (C+T) | data.table, ggplot2, PLINK 1.9 |
+| PRS-CSx | `chiomab/prscsx:v1.4` | python:3.8-slim | Python | Bayesian continuous shrinkage (multi-ancestry) | numpy, scipy, h5py, PLINK 1.9 |
+| SDPRX | `chiomab/sdprx:v1.2` | continuumio/miniconda3 | Python | Nonparametric Bayesian mixture | numpy, scipy, pandas, joblib, PLINK 1.9 |
+| TL-PRS | `chiomab/tl-prs:v1.4` | ubuntu:22.04 (R 4.1.2) | R | Transfer learning | TLPRS, lassosum, data.table, PLINK 1.9 |
+| XPASS / XPASS+ | `chiomab/xpass:v1.5` | ubuntu:22.04 (R 4.1.2) | R | Bayesian hierarchical (shared + population-specific effects) | XPASS, data.table, RhpcBLASctl, ieugwasr, PLINK 1.9 |
+| BridgePRS | `chiomab/bridgeprs:v1.7` | ubuntu:22.04 (R 4.1.2) | R / bash | Bayesian ridge regression (three-stage) | BEDMatrix, glmnet, MASS, data.table, PLINK 1.9 |
+| JointPRS | `chiomab/jointprs:v1.2` | python:3.8-slim | Python | Multi-population Bayesian with genetic correlation | numpy, scipy, h5py, PLINK 2.0 |
 | CT-SLEB | `chiomab/ctsleb:v2.1` | rocker/r-ver:4.1.2 | R | Clump-threshold + empirical Bayes + super-learning | CTSLEB, SuperLearner, ranger, glmnet, PLINK 1.9/2.0 |
-| XP-BLUP | `chiomab/xpblup:v1.1` | ubuntu:22.04 | Shell / GCTA | Two-component linear mixed model (BLUP) | GCTA, PLINK 1.9 |
+| XP-BLUP | `chiomab/xpblup:v1.2` | ubuntu:22.04 | Shell / GCTA | Two-component linear mixed model (BLUP) | GCTA, PLINK 1.9 |
 
 ## RepoDigests (pull-by-digest)
 Pulling by digest guarantees the exact image used in the benchmark, independent of any later change to the tag. For example:

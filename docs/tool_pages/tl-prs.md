@@ -1,6 +1,6 @@
 # TL-PRS
 
-**Image:** `chiomab/tl-prs:v1.3`  
+**Image:** `chiomab/tl-prs:v1.4`  
 **Method:** Transfer learning  
 **Authors:** Zhangchen Zhao, Lars G. Fritsche, Jennifer A. Smith, Bhramar Mukherjee, Seunggeun Lee  
 **GitHub:** https://github.com/ZhangchenZhao/TLPRS  
@@ -20,19 +20,19 @@ TL-PRS uses transfer learning to adapt a source-population polygenic score to a 
 
 ## Pull the image
 ```bash
-docker pull chiomab/tl-prs:v1.3
+docker pull chiomab/tl-prs:v1.4
 ```
 
 ## Usage
 The image bundles an executable usage helper, `tl-prs-help.sh` - a usage guide adapted from the tool's original GitHub repository - set as the default command, so it prints when you run the image with no arguments:
 ```bash
-docker run --rm chiomab/tl-prs:v1.3
+docker run --rm chiomab/tl-prs:v1.4
 ```
 To run TL-PRS on your own data, mount your input and output directories and call the tool:
 ```bash
 docker run --rm \
   -v /path/data:/data -v "$PWD/out":/work \
-  chiomab/tl-prs:v1.3 \
+  chiomab/tl-prs:v1.4 \
   Rscript /usr/local/bin/run_tlprs.R \
     /data/pheno.ped Covar Y binary /data/train /data/test \
     /data/EUR_base_ss.txt /data/AFR_target_ss.txt EUR \
@@ -41,7 +41,7 @@ docker run --rm \
 
 ## Self-check
 ```bash
-docker run --rm chiomab/tl-prs:v1.3 goss -g /goss.yaml validate
+docker run --rm chiomab/tl-prs:v1.4 goss -g /goss.yaml validate
 ```
 
 ## Citation

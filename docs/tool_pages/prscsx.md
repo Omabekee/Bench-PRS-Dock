@@ -1,6 +1,6 @@
 # PRS-CSx
 
-**Image:** `chiomab/prscsx:v1.3`  
+**Image:** `chiomab/prscsx:v1.4`  
 **Method:** Bayesian continuous shrinkage (multi-ancestry)  
 **Authors:** Yunfeng Ruan, Yen-Feng Lin, Yen-Chen A. Feng, Chia-Yen Chen, Max Lam, Zhenglin Guo, Lin He, Akira Sawa, Alicia R. Martin, Shengying Qin, Hailiang Huang, Tian Ge  
 **GitHub:** https://github.com/getian107/PRScsx  
@@ -20,19 +20,19 @@ PRS-CSx integrates GWAS summary statistics and LD reference panels from multiple
 
 ## Pull the image
 ```bash
-docker pull chiomab/prscsx:v1.3
+docker pull chiomab/prscsx:v1.4
 ```
 
 ## Usage
 The image bundles an executable usage helper, `prscsx-help.sh` - a usage guide adapted from the tool's original GitHub repository - set as the default command, so it prints when you run the image with no arguments:
 ```bash
-docker run --rm chiomab/prscsx:v1.3
+docker run --rm chiomab/prscsx:v1.4
 ```
 To run PRS-CSx on your own data, mount your input and output directories and call the tool:
 ```bash
 docker run --rm \
   -v /path/ldref:/ref -v /path/sumstats:/in -v "$PWD/out":/out \
-  chiomab/prscsx:v1.3 \
+  chiomab/prscsx:v1.4 \
   bash -lc 'for c in $(seq 1 22); do \
     python /PRS-CSx/PRScsx.py --ref_dir=/ref --bim_prefix=/ref/target \
       --sst_file=/in/EUR_sumstats.txt,/in/AFR_sumstats.txt \
@@ -42,7 +42,7 @@ docker run --rm \
 
 ## Self-check
 ```bash
-docker run --rm chiomab/prscsx:v1.3 goss -g /goss.yaml validate
+docker run --rm chiomab/prscsx:v1.4 goss -g /goss.yaml validate
 ```
 
 ## Citation
