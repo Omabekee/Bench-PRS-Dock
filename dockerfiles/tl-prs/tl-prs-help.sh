@@ -1,5 +1,5 @@
 #!/bin/sh
-# /usr/local/bin/tl-prs-help - usage helper (default CMD of chiomab/tl-prs:v1.3)
+# /usr/local/bin/tl-prs-help - usage helper (default CMD of chiomab/tl-prs:v1.4)
 # Description/inputs quoted verbatim from the TL-PRS README (github.com/ZhangchenZhao/TLPRS).
 cat <<'EOF'
 ==================================================================
@@ -34,7 +34,7 @@ RUN - bundled runner (run_tlprs.R; arg-driven; TL_PRS() then plink --score)
 EXAMPLE  (bind-mount your data)
   docker run --rm \
     -v /path/data:/data -v "$PWD/out":/work \
-    chiomab/tl-prs:v1.3 \
+    chiomab/tl-prs:v1.4 \
     Rscript /usr/local/bin/run_tlprs.R \
       /data/pheno.ped Covar Y binary \
       /data/train /data/test \
@@ -48,10 +48,10 @@ RUN - native TLPRS R API  (see the TL-PRS README)
             sum_stats_file, target_sumstats_file, LDblocks, outfile, cluster)
 
 SELF-CHECK (verify the image's internal dependencies)
-  docker run --rm chiomab/tl-prs:v1.3 goss -g /goss.yaml validate
+  docker run --rm chiomab/tl-prs:v1.4 goss -g /goss.yaml validate
 
 TOOL      TL-PRS  ·  https://github.com/ZhangchenZhao/TLPRS  ·  R 4.1.2, plink 1.9
-IMAGE     chiomab/tl-prs:v1.3
+IMAGE     chiomab/tl-prs:v1.4
 MAINTAINER  Chioma Oselu  <chiomabonyido@gmail.com>  - questions / issues
           (upstream TL-PRS: Zhangchen Zhao <zczhao@umich.edu>)
 ==================================================================
