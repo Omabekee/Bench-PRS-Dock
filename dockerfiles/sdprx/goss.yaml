@@ -1,4 +1,4 @@
-# goss spec - chiomab/sdprx:v1.1 internal dependency validation
+# goss spec - chiomab/sdprx:v1.2 internal dependency validation
 file:
   /usr/local/bin/sdprx-help:
     exists: true

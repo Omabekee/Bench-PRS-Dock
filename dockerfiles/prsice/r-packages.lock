@@ -1,0 +1,22 @@
+# R packages bundled in chiomab/prsice, installed in this order with dependencies=FALSE.
+# Exact versions of chiomab/prsice:v1.1 site-library (rocker base provides littler/docopt),
+# plus optparse 1.8.2, which PRSice.R loads and v1.1 fetched from CRAN at runtime.
+cli@3.6.6
+cpp11@0.5.5
+data.table@1.18.4
+farver@2.1.2
+glue@1.8.1
+labeling@0.4.3
+R6@2.6.1
+RColorBrewer@1.1-3
+rlang@1.2.0
+S7@0.2.2
+viridisLite@0.4.3
+withr@3.0.2
+isoband@0.3.0
+lifecycle@1.0.5
+scales@1.4.0
+vctrs@0.7.3
+gtable@0.3.6
+ggplot2@4.0.3
+optparse@1.8.2

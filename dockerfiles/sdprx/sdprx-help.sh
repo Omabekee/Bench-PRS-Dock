@@ -1,5 +1,5 @@
 #!/bin/sh
-# /usr/local/bin/sdprx-help - usage helper (default CMD of chiomab/sdprx:v1.1)
+# /usr/local/bin/sdprx-help - usage helper (default CMD of chiomab/sdprx:v1.2)
 # Description/inputs quoted verbatim from the SDPRX README (github.com/eldronzhou/SDPRX).
 cat <<'EOF'
 ==================================================================
@@ -38,7 +38,7 @@ RUN  (example from the SDPRX README)
 EXAMPLE  (bind-mount your data; SDPRX runs in the sdprx_env conda env)
   docker run --rm \
     -v /path/data:/data -v "$PWD/out":/out \
-    chiomab/sdprx:v1.1 \
+    chiomab/sdprx:v1.2 \
     bash -lc 'source /opt/conda/etc/profile.d/conda.sh && conda activate sdprx_env && \
       python /sdprx/SDPRX.py \
         --ss1 /data/EUR.txt --ss2 /data/AFR.txt --N1 208808 --N2 7472 \
@@ -46,10 +46,10 @@ EXAMPLE  (bind-mount your data; SDPRX runs in the sdprx_env conda env)
         --chr <CHR> --rho 0.8 --threads 4 --out /out/results_chr<CHR>'
 
 SELF-CHECK (verify the image's internal dependencies)
-  docker run --rm chiomab/sdprx:v1.1 goss -g /goss.yaml validate
+  docker run --rm chiomab/sdprx:v1.2 goss -g /goss.yaml validate
 
 TOOL      SDPRX  ·  https://github.com/eldronzhou/SDPRX  ·  Python 3.9 (sdprx_env)
-IMAGE     chiomab/sdprx:v1.1
+IMAGE     chiomab/sdprx:v1.2
 MAINTAINER  Chioma Oselu  <chiomabonyido@gmail.com>  - questions / issues
 ==================================================================
 EOF

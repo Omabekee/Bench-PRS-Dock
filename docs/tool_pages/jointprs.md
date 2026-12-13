@@ -1,6 +1,6 @@
 # JointPRS
 
-**Image:** `chiomab/jointprs:v1.1`  
+**Image:** `chiomab/jointprs:v1.2`  
 **Method:** Multi-population Bayesian model with genetic correlation  
 **Authors:** Leqi Xu, Geyu Zhou, Wei Jiang, Haoyu Zhang, Yikai Dong, Leying Guan, Hongyu Zhao  
 **GitHub:** https://github.com/LeqiXu/JointPRS  
@@ -20,19 +20,19 @@ JointPRS is a multi-population polygenic score model that jointly models GWAS su
 
 ## Pull the image
 ```bash
-docker pull chiomab/jointprs:v1.1
+docker pull chiomab/jointprs:v1.2
 ```
 
 ## Usage
 The image bundles an executable usage helper, `jointprs-help.sh` - a usage guide adapted from the tool's original GitHub repository - set as the default command, so it prints when you run the image with no arguments:
 ```bash
-docker run --rm chiomab/jointprs:v1.1
+docker run --rm chiomab/jointprs:v1.2
 ```
 To run JointPRS on your own data, mount your input and output directories and call the tool:
 ```bash
 docker run --rm \
   -v /path/sumstats:/in -v /path/ldref:/ref -v "$PWD/out":/out \
-  chiomab/jointprs:v1.1 \
+  chiomab/jointprs:v1.2 \
   bash -lc 'for c in $(seq 1 22); do \
     python /jointprs/JointPRS.py --ref_dir=/ref --bim_prefix=/ref/target \
       --pop=EUR,AFR --rho_cons=1,1 \
@@ -43,7 +43,7 @@ docker run --rm \
 
 ## Self-check
 ```bash
-docker run --rm chiomab/jointprs:v1.1 goss -g /goss.yaml validate
+docker run --rm chiomab/jointprs:v1.2 goss -g /goss.yaml validate
 ```
 
 ## Citation

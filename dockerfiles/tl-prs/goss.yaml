@@ -1,4 +1,4 @@
-# goss spec - chiomab/tl-prs:v1.3 internal dependency validation
+# goss spec - chiomab/tl-prs:v1.4 internal dependency validation
 file:
   /usr/local/bin/tl-prs-help:
     exists: true
