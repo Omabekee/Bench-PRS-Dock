@@ -52,9 +52,9 @@ of choosing for itself. Setting OPENBLAS_CORETYPE=HASWELL on the HPC makes it us
 same AVX2 routine the laptop uses.
 
 With that setting, three repeat runs of XPASS on the HPC all produced
-1732525082a2795a36bd1206437c504c837908fcc20a2c4f9975a00d206ea3fe, exactly the checksum
+f3b0fd78e1a808f62ae523fd34a14305ea8c35e94762711ac52b36a24854a400, exactly the checksum
 from both the laptop native run and the laptop Docker run. XPASS+ matched likewise at
-fc59d7d126c9da3ab44e6ce5ee457017d5cfe007dfdefa85e44b3733d197c195.
+2e07ac4705fd146f164ec534cddbae1c5ddb563c7def96e584044756a288b1a1.
 
 THE COST
 Forcing the older routine leaves the newer instructions unused, so the run is slower.
