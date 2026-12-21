@@ -38,6 +38,23 @@ docker run --rm \
     /BridgePRS/bridgePRS pipeline go -o /work --config_files ...'
 ```
 
+## Passing tool parameters
+The image does not fix or hide the tool's parameters. Any option the tool
+accepts natively is passed straight through: add it after the tool command in
+the docker run call, exactly as you would at a native installation.
+
+This example adds three BridgePRS options to the `pipeline go` step of the Usage command: `--fst` (Fst value between target and base populations), `--cores` (number of cores) and `--noplots` (do not write plots).
+```bash
+docker run --rm \
+  -v /path/inputs:/in -v /path/ldref:/ld -v "$PWD/out":/work \
+  chiomab/bridgeprs:v1.7 \
+  bash -c '/BridgePRS/bridgePRS tools check-pop -o /work --pop EUR \
+      --ld_path /ld --sumstats_prefix /in/EUR --sumstats_size 208808 \
+      --genotype_prefix /in/EUR_geno --phenotype_file /in/EUR_pheno.txt && \
+    /BridgePRS/bridgePRS pipeline go -o /work --config_files ... \
+      --fst 0.15 --cores 4 --noplots'
+```
+
 ## Self-check
 ```bash
 docker run --rm chiomab/bridgeprs:v1.7 goss -g /goss.yaml validate

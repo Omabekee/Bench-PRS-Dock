@@ -38,6 +38,23 @@ docker run --rm \
     --binary-target T --stat BETA --beta --thread 4 --out /output/PRSice
 ```
 
+## Passing tool parameters
+The image does not fix or hide the tool's parameters. Any option the tool
+accepts natively is passed straight through: add it after the tool command in
+the docker run call, exactly as you would at a native installation.
+
+This example adds three PRSice-2 options to the Usage command: `--clump-kb` (clumping distance in kb), `--clump-r2` (clumping R2 threshold) and `--maf` (minor allele frequency filter).
+```bash
+docker run --rm \
+  -v /path/data:/data -v "$PWD/out":/output \
+  chiomab/prsice:v1.3 \
+  Rscript /usr/local/bin/PRSice.R --dir /output \
+    --prsice /usr/local/bin/PRSice --base /data/sumstats.txt \
+    --target /data/geno --pheno /data/pheno.txt --pheno-col PHENO \
+    --binary-target T --stat BETA --beta --thread 4 --out /output/PRSice \
+    --clump-kb 500 --clump-r2 0.2 --maf 0.01
+```
+
 ## Self-check
 ```bash
 docker run --rm chiomab/prsice:v1.3 goss -g /goss.yaml validate

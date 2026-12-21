@@ -37,6 +37,11 @@ docker run --rm \
     /ref/AFR_ref /ref/EUR_ref /ref/AFR_ref AFR LD_block NA /out/xpass
 ```
 
+## Passing tool parameters
+The image does not fix or hide the tool's parameters. Any option the tool
+accepts natively is passed straight through: add it after the tool command in
+the docker run call, exactly as you would at a native installation.
+
 ## Self-check
 ```bash
 docker run --rm chiomab/xpass:v1.5 goss -g /goss.yaml validate
