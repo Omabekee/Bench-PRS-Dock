@@ -1,6 +1,6 @@
 # XP-BLUP
 
-**Image:** `chiomab/xpblup:v1.1`  
+**Image:** `chiomab/xpblup:v1.2`  
 **Method:** Two-component linear mixed model (BLUP)  
 **Authors:** Marc Coram, Huaying Fang, Sophie Candille, Themistocles Assimes, Hua Tang  
 **GitHub:** https://github.com/tanglab/XP-BLUP  
@@ -19,19 +19,19 @@ XP-BLUP improves complex-trait prediction in minority populations by combining t
 
 ## Pull the image
 ```bash
-docker pull chiomab/xpblup:v1.1
+docker pull chiomab/xpblup:v1.2
 ```
 
 ## Usage
 The image bundles an executable usage helper, `xpblup-help.sh` - a usage guide adapted from the tool's original GitHub repository - set as the default command, so it prints when you run the image with no arguments:
 ```bash
-docker run --rm chiomab/xpblup:v1.1
+docker run --rm chiomab/xpblup:v1.2
 ```
 To run XP-BLUP on your own data, mount your input and output directories and call the tool:
 ```bash
 docker run --rm \
   -v /path/data:/data -v "$PWD/out":/work \
-  chiomab/xpblup:v1.1 \
+  chiomab/xpblup:v1.2 \
   ./xpblup.sh --plink=/usr/local/bin/plink --gcta=/usr/local/bin/gcta64 \
     --pheno=/data/train.pheno --train=/data/train --test=/data/test \
     --snplist=/data/snps.txt --outdir=/work --outprefix=xpblup
@@ -39,7 +39,7 @@ docker run --rm \
 
 ## Self-check
 ```bash
-docker run --rm chiomab/xpblup:v1.1 goss -g /goss.yaml validate
+docker run --rm chiomab/xpblup:v1.2 goss -g /goss.yaml validate
 ```
 
 ## Citation

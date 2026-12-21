@@ -1,5 +1,5 @@
 #!/bin/sh
-# /usr/local/bin/prscsx-help - usage helper (default CMD of chiomab/prscsx:v1.3)
+# /usr/local/bin/prscsx-help - usage helper (default CMD of chiomab/prscsx:v1.4)
 # Description/inputs quoted verbatim from the PRS-CSx README (github.com/getian107/PRScsx).
 cat <<'EOF'
 ==================================================================
@@ -45,7 +45,7 @@ RUN  (example from the PRS-CSx README)
 EXAMPLE  (bind-mount your data; single chromosome)
   docker run --rm \
     -v /path/sumstats:/in -v /path/ldref:/ref -v "$PWD/out":/out \
-    chiomab/prscsx:v1.3 \
+    chiomab/prscsx:v1.4 \
     python /PRS-CSx/PRScsx.py \
       --ref_dir=/ref --bim_prefix=/ref/target \
       --sst_file=/in/EUR_sumstats.txt,/in/AFR_sumstats.txt \
@@ -53,10 +53,10 @@ EXAMPLE  (bind-mount your data; single chromosome)
       --phi=1e-04 --out_dir=/out --out_name=my_prs --seed=42
 
 SELF-CHECK (verify the image's internal dependencies)
-  docker run --rm chiomab/prscsx:v1.3 goss -g /goss.yaml validate
+  docker run --rm chiomab/prscsx:v1.4 goss -g /goss.yaml validate
 
 TOOL      PRS-CSx  ·  https://github.com/getian107/PRScsx  ·  Python 3.8
-IMAGE     chiomab/prscsx:v1.3
+IMAGE     chiomab/prscsx:v1.4
 MAINTAINER  Chioma Oselu  <chiomabonyido@gmail.com>  - questions / issues
 ==================================================================
 EOF

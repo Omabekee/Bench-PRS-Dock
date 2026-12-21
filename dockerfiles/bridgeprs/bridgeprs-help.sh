@@ -1,5 +1,5 @@
 #!/bin/sh
-# /usr/local/bin/bridgeprs-help - usage helper (default CMD of chiomab/bridgeprs:v1.6)
+# /usr/local/bin/bridgeprs-help - usage helper (default CMD of chiomab/bridgeprs:v1.7)
 # Description/inputs quoted verbatim from the BridgePRS README (github.com/clivehoggart/BridgePRS).
 cat <<'EOF'
 ==================================================================
@@ -40,7 +40,7 @@ RUN - bundled launcher (/BridgePRS/bridgePRS)
 EXAMPLE  (bind-mount your data; -o must be a WRITABLE mount)
   docker run --rm \
     -v /path/inputs:/in -v /path/ldref:/ld -v "$PWD/out":/work \
-    chiomab/bridgeprs:v1.6 \
+    chiomab/bridgeprs:v1.7 \
     bash -c '/BridgePRS/bridgePRS tools check-pop -o /work --pop EUR \
         --ld_path /ld --sumstats_prefix /in/EUR --sumstats_size 208808 \
         --genotype_prefix /in/EUR_geno --phenotype_file /in/EUR_pheno.txt && \
@@ -48,10 +48,10 @@ EXAMPLE  (bind-mount your data; -o must be a WRITABLE mount)
       /BridgePRS/bridgePRS pipeline go -o /work --config_files ...'
 
 SELF-CHECK (verify the image's internal dependencies)
-  docker run --rm chiomab/bridgeprs:v1.6 goss -g /goss.yaml validate
+  docker run --rm chiomab/bridgeprs:v1.7 goss -g /goss.yaml validate
 
 TOOL      BridgePRS  ·  https://github.com/clivehoggart/BridgePRS  ·  R 4.1.2, plink
-IMAGE     chiomab/bridgeprs:v1.6
+IMAGE     chiomab/bridgeprs:v1.7
 MAINTAINER  Chioma Oselu  <chiomabonyido@gmail.com>  - questions / issues
 ==================================================================
 EOF
