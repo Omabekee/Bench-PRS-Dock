@@ -1,0 +1,28 @@
+{
+  "tools_to_run": ["ctsleb"],
+  "ctsleb": {
+    "pre_processing": {
+      "target_population": {
+        "name": "AFR",
+        "sumstats_path": "data/sample_data/pop_AFR/sumstats",
+        "phenotype_path": ""
+      },
+      "source_population": {
+        "name": "EUR",
+        "sumstats_path": "data/sample_data/pop_EUR/sumstats",
+        "phenotype_path": ""
+      },
+      "output_dir": "data/formatted/ctsleb",
+      "column_mappings": {
+        "SNP": "ID", "CHR": "#CHROM", "BP": "POS", "A1": "A1",
+        "BETA": "BETA", "SE": "SE", "P": "P"
+      },
+      "options": {
+        "process_binary_phenotypes": false,
+        "process_quantitative_phenotypes": false,
+        "skip_missing_columns": false,
+        "overwrite_existing": true
+      }
+    }
+  }
+}

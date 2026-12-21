@@ -1,0 +1,32 @@
+{
+  "tools_to_run": ["xpblup"],
+  "xpblup": {
+    "pre_processing": {
+      "target_population": {
+        "name": "AFR",
+        "genotype_path": "data/sample_data/pop_AFR/genotypes",
+        "phenotype_path": "data/sample_data/pop_AFR/phenotypes/AFR_test.dat"
+      },
+      "source_population": {
+        "name": "EUR",
+        "genotype_path": "data/sample_data/pop_EUR/genotypes"
+      },
+      "snp_list_path": "data/xpblup_c1_snplist.txt",
+      "canonical_genotype_dir": "data/formatted/xpblup/genotypes",
+      "output_dir": "data/formatted/xpblup",
+      "phenotype_config": {
+        "target_population": {
+          "binary_traits": ["y.binary"],
+          "quantitative_traits": []
+        }
+      },
+      "options": {
+        "process_binary_phenotypes": true,
+        "process_quantitative_phenotypes": false,
+        "skip_missing_columns": false,
+        "overwrite_existing": true,
+        "plink2_path": null
+      }
+    }
+  }
+}

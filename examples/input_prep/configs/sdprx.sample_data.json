@@ -1,0 +1,46 @@
+{
+  "tools_to_run": ["sdprx"],
+  "sdprx": {
+    "pre_processing": {
+      "target_population": {
+        "name": "AFR",
+        "sumstats_path": "data/sample_data/pop_AFR/sumstats",
+        "phenotype_path": "data/sample_data/pop_AFR/phenotypes/AFR_test.dat",
+        "covariate_path": "",
+        "genotype_path": "data/sample_data/pop_AFR/genotypes"
+      },
+      "source_population": {
+        "name": "EUR",
+        "sumstats_path": "data/sample_data/pop_EUR/sumstats",
+        "phenotype_path": "",
+        "covariate_path": "",
+        "genotype_path": ""
+      },
+      "output_dir": "data/formatted/sdprx",
+      "column_mappings": {
+        "SNP": "ID",
+        "A1": "A1",
+        "A2": "REF",
+        "N": "OBS_CT",
+        "Z": "T_STAT"
+      },
+      "genotype_config": {
+        "file_type": "per_chromosome"
+      },
+      "phenotype_config": {
+        "target_population": {
+          "binary_traits": ["y.binary"],
+          "quantitative_traits": ["y"]
+        },
+        "source_population": {
+          "binary_traits": [],
+          "quantitative_traits": []
+        }
+      },
+      "covariate_config": {},
+      "options": {
+        "overwrite_existing": true
+      }
+    }
+  }
+}

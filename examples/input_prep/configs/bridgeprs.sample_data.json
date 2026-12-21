@@ -1,0 +1,30 @@
+{
+  "tools_to_run": ["bridgeprs"],
+  "bridgeprs": {
+    "pre_processing": {
+      "target_population": {
+        "name": "AFR",
+        "sumstats_path": "data/sample_data/pop_AFR/sumstats",
+        "genotype_path": "",
+        "phenotype_path": ""
+      },
+      "source_population": {
+        "name": "EUR",
+        "sumstats_path": "data/sample_data/pop_EUR/sumstats",
+        "genotype_path": "data/sample_data/pop_EUR/genotypes",
+        "phenotype_path": "data/sample_data/pop_EUR/phenotypes/EUR_test.dat"
+      },
+      "output_dir": "data/formatted/bridgeprs",
+      "column_mappings": {
+        "CHR": "#chrom", "ID": "id", "PS": "pos", "A1": "a1", "REF": "ref",
+        "BETA": "beta", "SE": "se", "P": "p", "N": "obs_ct"
+      },
+      "genotype_config": {"file_type": "per_chromosome"},
+      "phenotype_config": {
+        "target_population": {"binary_traits": [], "quantitative_traits": []},
+        "source_population": {"binary_traits": ["y.binary"], "quantitative_traits": []}
+      },
+      "options": {"overwrite_existing": true}
+    }
+  }
+}

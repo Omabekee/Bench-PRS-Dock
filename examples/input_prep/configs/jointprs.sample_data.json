@@ -1,0 +1,44 @@
+{
+  "tools_to_run": [
+    "jointprs"
+  ],
+  "jointprs": {
+    "pre_processing": {
+      "target_population": {
+        "name": "AFR",
+        "sumstats_path": "data/sample_data/pop_AFR/sumstats",
+        "phenotype_path": ""
+      },
+      "source_population": {
+        "name": "EUR",
+        "sumstats_path": "data/sample_data/pop_EUR/sumstats",
+        "phenotype_path": ""
+      },
+      "output_dir": "data/formatted/jointprs",
+      "column_mappings": {
+        "SNP": "id",
+        "A1": "a1",
+        "A2": "ref",
+        "BETA": "beta",
+        "P": "p"
+      },
+      "phenotype_config": {
+        "target_population": {
+          "binary_traits": [],
+          "quantitative_traits": []
+        },
+        "source_population": {
+          "binary_traits": [],
+          "quantitative_traits": []
+        }
+      },
+      "options": {
+        "evaluation_type": "binary",
+        "process_binary_phenotypes": false,
+        "process_quantitative_phenotypes": false,
+        "skip_missing_columns": false,
+        "overwrite_existing": true
+      }
+    }
+  }
+}
