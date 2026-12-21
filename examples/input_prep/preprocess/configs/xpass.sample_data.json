@@ -1,0 +1,55 @@
+{
+  "tools_to_run": [
+    "xpass"
+  ],
+  "xpass": {
+    "pre_processing": {
+      "populations": [
+        {
+          "name": "AFR",
+          "type": "target",
+          "sumstats_path": "data/sample_data/pop_AFR/sumstats",
+          "genotype_path": ""
+        },
+        {
+          "name": "EUR",
+          "type": "auxiliary",
+          "sumstats_path": "data/sample_data/pop_EUR/sumstats",
+          "genotype_path": ""
+        }
+      ],
+      "column_mappings": {
+        "by_population": {
+          "AFR": {
+            "SNP": "id",
+            "A1": "a1",
+            "A2": "ref",
+            "N": "obs_ct",
+            "Z": "t_stat"
+          },
+          "EUR": {
+            "SNP": "id",
+            "A1": "a1",
+            "A2": "ref",
+            "N": "obs_ct",
+            "Z": "t_stat"
+          }
+        }
+      },
+      "fixed_N1": "",
+      "fixed_N2": "",
+      "genotype_config": {
+        "file_type": "auto"
+      },
+      "covariate_config": {
+        "target_population": "",
+        "auxiliary_population": ""
+      },
+      "options": {
+        "skip_missing_columns": false,
+        "overwrite_existing": true
+      },
+      "output_dir": "data/preprocessed/xpass"
+    }
+  }
+}

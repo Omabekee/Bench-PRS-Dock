@@ -1,0 +1,79 @@
+{
+  "tools_to_run": [
+    "tlprs"
+  ],
+  "tlprs": {
+    "pre_processing": {
+      "populations": [
+        {
+          "name": "AFR",
+          "type": "target",
+          "sumstats_path": "data/sample_data/pop_AFR/sumstats",
+          "genotype_path": "",
+          "phenotype_path": "",
+          "covariate_path": ""
+        },
+        {
+          "name": "EUR",
+          "type": "base",
+          "sumstats_path": "data/sample_data/pop_EUR/sumstats",
+          "genotype_path": "",
+          "phenotype_path": "",
+          "covariate_path": ""
+        }
+      ],
+      "column_mappings": {
+        "by_population": {
+          "AFR": {
+            "SNP": "id",
+            "A1": "a1",
+            "BETA": "beta",
+            "N": "obs_ct",
+            "P": "p"
+          },
+          "EUR": {
+            "SNP": "id",
+            "A1": "a1",
+            "BETA": "beta"
+          }
+        }
+      },
+      "fixed_N": {
+        "by_population": {
+          "AFR": "",
+          "EUR": ""
+        }
+      },
+      "phenotype_config": {
+        "by_population": {
+          "AFR": {
+            "binary_traits": [],
+            "quantitative_traits": [],
+            "covariates": []
+          },
+          "EUR": {
+            "binary_traits": [],
+            "quantitative_traits": [],
+            "covariates": []
+          }
+        },
+        "covariate_id_mapping": {
+          "fid": "FID",
+          "iid": "IID"
+        }
+      },
+      "genotype_config": {
+        "file_type": "auto"
+      },
+      "options": {
+        "process_binary_phenotypes": false,
+        "process_quantitative_phenotypes": false,
+        "skip_missing_columns": false,
+        "overwrite_existing": true,
+        "genotype_missingness": "drop",
+        "plink_bin": ""
+      },
+      "output_dir": "data/preprocessed/tlprs"
+    }
+  }
+}

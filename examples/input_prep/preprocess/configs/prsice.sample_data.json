@@ -1,0 +1,67 @@
+{
+  "tools_to_run": [
+    "prsice"
+  ],
+  "prsice": {
+    "pre_processing": {
+      "target_population": {
+        "name": "AFR",
+        "sumstats_path": "data/sample_data/pop_AFR/sumstats",
+        "genotype_path": "data/sample_data/pop_AFR/genotypes",
+        "phenotype_path": "data/sample_data/pop_AFR/phenotypes/AFR_test.dat"
+      },
+      "source_population": {
+        "name": "EUR",
+        "sumstats_path": "data/sample_data/pop_EUR/sumstats",
+        "genotype_path": "data/sample_data/pop_EUR/genotypes",
+        "phenotype_path": "data/sample_data/pop_EUR/phenotypes/EUR_test.dat"
+      },
+      "output_dir": "data/preprocessed/prsice",
+      "column_mappings": {
+        "SNP": "id",
+        "CHR": "#chrom",
+        "BP": "pos",
+        "A1": "a1",
+        "A2": "ref",
+        "BETA": "beta",
+        "P": "p"
+      },
+      "phenotype_config": {
+        "target_population": {
+          "binary_traits": [
+            "y.binary"
+          ],
+          "quantitative_traits": [
+            "y"
+          ]
+        },
+        "source_population": {
+          "binary_traits": [
+            "y.binary"
+          ],
+          "quantitative_traits": [
+            "y"
+          ]
+        }
+      },
+      "genotype_config": {
+        "file_type": "multi_chromosome",
+        "population_reference": "target_population",
+        "file_patterns": {
+          "bed": "*.bed",
+          "bim": "*.bim",
+          "fam": "*.fam"
+        }
+      },
+      "sumstats_file_type": "multi_chromosome",
+      "options": {
+        "evaluation_type": "binary",
+        "process_binary_phenotypes": false,
+        "process_quantitative_phenotypes": false,
+        "skip_missing_columns": false,
+        "overwrite_existing": true,
+        "sumstats_strict_single": false
+      }
+    }
+  }
+}
