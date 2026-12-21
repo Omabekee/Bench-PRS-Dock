@@ -7,6 +7,9 @@ file:
   /PRS-CSx/PRScsx.py:
     exists: true
     filetype: file
+  /usr/local/bin/plink:
+    exists: true
+    filetype: file
   /usr/local/bin/goss:
     exists: true
     mode: "0755"
@@ -23,6 +26,9 @@ command:
     exit-status: 0
     stdout:
       - "1.24.4"
+  # plink 1.9 present
+  "/usr/local/bin/plink --version":
+    exit-status: 0
   # bundled usage helper runs and prints the tool banner
   "/usr/local/bin/prscsx-help":
     exit-status: 0

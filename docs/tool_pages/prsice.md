@@ -16,7 +16,6 @@ PRSice-2 computes polygenic risk scores by clumping and p-value thresholding, an
 | PRSice-2 | 2.3.5 |
 | R | 4.1.2 |
 | R packages | data.table, ggplot2 |
-| Utilities | PLINK 1.9 |
 
 ## Pull the image
 ```bash

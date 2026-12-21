@@ -7,7 +7,7 @@ internal dependencies. The `RepoDigest` is the immutable content reference - `do
 
 | Tool | Image | Base | Language | Method class | Key dependencies |
 |------|-------|------|----------|--------------|------------------|
-| PRSice-2 | `chiomab/prsice:v1.3` | rocker/r-ver:4.1.2 | C++ / R | Clumping + p-value thresholding (C+T) | data.table, ggplot2, PLINK 1.9 |
+| PRSice-2 | `chiomab/prsice:v1.3` | rocker/r-ver:4.1.2 | C++ / R | Clumping + p-value thresholding (C+T) | data.table, ggplot2 |
 | PRS-CSx | `chiomab/prscsx:v1.4` | python:3.8-slim | Python | Bayesian continuous shrinkage (multi-ancestry) | numpy, scipy, h5py, PLINK 1.9 |
 | SDPRX | `chiomab/sdprx:v1.2` | continuumio/miniconda3 | Python | Nonparametric Bayesian mixture | numpy, scipy, pandas, joblib, PLINK 1.9 |
 | TL-PRS | `chiomab/tl-prs:v1.4` | ubuntu:22.04 (R 4.1.2) | R | Transfer learning | TLPRS, lassosum, data.table, PLINK 1.9 |
