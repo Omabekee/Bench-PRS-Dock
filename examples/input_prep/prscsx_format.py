@@ -5,7 +5,7 @@ into the format PRS-CSx expects: SNP A1 A2 BETA P. Driven by a JSON config with
 the column names of the raw files; writes to the config's output_dir.
 
 Usage (from examples/input_prep/):
-    python preprocess/prscsx_format.py --config preprocess/configs/prscsx.sample_data.json
+    python prscsx_format.py --config configs/prscsx.sample_data.json
 """
 import os
 import sys
@@ -739,7 +739,7 @@ def main():
     if output_dir and str(output_dir).strip():
         output_dir = normalize_path(output_dir)
     else:
-        output_dir = os.path.join(os.getcwd(), "results", "preprocessed_data", "preprocessed_prscsx_output")
+        output_dir = os.path.join("data", "formatted", "prscsx")
 
     ensure_dir(output_dir)
 
@@ -774,7 +774,7 @@ def main():
         "target_pop": config.get("target_pop") or target_pop.get("name"),
     }
 
-    print("Starting PRS-CSx noninteractive preprocessing...")
+    print("Starting PRS-CSx noninteractive formatting...")
 
     for pop in populations:
         if not pop.get("name") or not pop.get("sumstats_path"):

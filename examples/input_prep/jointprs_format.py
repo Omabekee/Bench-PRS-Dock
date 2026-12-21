@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """
-Converts GWAS summary statistics, and optionally phenotypes and genotypes, into the
-input format of CT-SLEB. Each population gets a tab-delimited sumstats file with the
-columns CHR SNP BP A1 BETA SE P rs_id; there is no A2 column. rs_id is the leading rsID
-token of SNP when SNP has colon-separated suffixes (rs3107975:55326:T:C), else SNP itself.
+Puts GWAS summary statistics into the format JointPRS expects: five tab-delimited
+columns SNP A1 A2 BETA P, one folder per population. When configured, it also
+writes phenotype files and places genotypes with plain rsIDs in the .bim.
+Sample size, LD reference and MCMC settings are given to JointPRS at run time.
 
 Usage (from examples/input_prep/):
-    python preprocess/ctsleb_format.py --config preprocess/configs/ctsleb.sample_data.json
+    python jointprs_format.py --config configs/jointprs.sample_data.json
 """
 from __future__ import annotations
 
-import argparse
 import json
 import os
 import re
@@ -21,16 +20,15 @@ from pathlib import Path
 import pandas as pd
 
 
-REQUIRED_OUTPUT_COLS = ["CHR", "SNP", "BP", "A1", "BETA", "SE", "P", "rs_id"]
-RENAMABLE_COLS = ["CHR", "SNP", "BP", "A1", "BETA", "SE", "P"]
+REQUIRED_OUTPUT_COLS = ["SNP", "A1", "A2", "BETA", "P"]
 SUMSTATS_EXTS = (".txt", ".tsv", ".dat", ".sumstats", ".gemma", ".csv",
                  ".gz", ".zip", ".glm", ".linear", ".logistic", ".assoc", ".ma")
 
 
-# --- Composite SNP IDs ---
-# Some genotype .bim files use composite SNP IDs (rsXXXX:BP:REF:ALT). CT-SLEB joins genotype SNP
-# IDs to the sumstats rs_id, so the .bim IDs are stripped to plain rsIDs. The .bed is symlinked to
-# the source; the .bim and .fam are copied.
+# --- Composite SNP IDs and genotype placement ---
+# Some files carry composite SNP IDs (rsXXXX:BP:REF:ALT). JointPRS keeps only SNPs present in the
+# genotype .bim, the LD reference and the sumstats, so IDs are stripped to plain rsIDs. The .bed is
+# symlinked to the source; the .bim and .fam are copied and edited. Plain rsID data is unchanged.
 COMPOSITE_RS_RE = re.compile(r"^(rs\d+):")
 
 
@@ -40,8 +38,8 @@ def strip_composite_id(snp_id):
 
 
 def uniquify_ids(ids):
-    """Make IDs unique by renaming duplicates (append _dupN); never drops rows, a .bim must
-    keep the same length as its .bed."""
+    """Make IDs unique by renaming duplicates (append _dupN); never drops rows, so a .bim keeps
+    the length of its .bed."""
     seen, out = {}, []
     for v in ids:
         v = str(v)
@@ -54,10 +52,25 @@ def uniquify_ids(ids):
     return out
 
 
+def derive_a2_from_id(snp_id, a1):
+    """Return A2 from a composite ID (rs:pos:REF:ALT): the allele that is not A1.
+    Returns '' if the ID has no allele suffix or A1 matches neither allele; the row is then dropped."""
+    parts = str(snp_id).split(":")
+    if len(parts) < 4:
+        return ""
+    ref, alt = parts[-2].upper(), parts[-1].upper()
+    a1 = str(a1).upper()
+    if a1 == ref:
+        return alt
+    if a1 == alt:
+        return ref
+    return ""
+
+
 def select_replicate(df, replicate):
-    """Some simulated GWAS files have per-replicate columns (BETA_rep_N, SE_rep_N, P_rep_N).
-    If `options.replicate` is set, copy the chosen replicate into plain BETA/SE/P columns when
-    those are not already present. Case-insensitive."""
+    """Some simulated GWAS files carry per-replicate columns (BETA_rep_N, SE_rep_N, P_rep_N).
+    If `options.replicate` is set and those columns exist, copy the chosen one to plain BETA/SE/P
+    when no plain column is present. Case-insensitive."""
     if replicate in (None, ""):
         return df
     try:
@@ -73,8 +86,8 @@ def select_replicate(df, replicate):
 
 
 def _place_geno_file(src, dst, overwrite=True):
-    """Symlink the .bed (large, never modified); copy the .bim (IDs are rewritten) and .fam.
-    The source is never changed. Returns 'linked', 'copied' or 'skipped'."""
+    """Symlink the .bed (large, never modified); copy the .bim and .fam, which are edited in place.
+    Returns 'linked', 'copied' or 'skipped'."""
     try:
         if os.path.exists(dst) and os.path.samefile(src, dst):
             return "skipped"
@@ -92,8 +105,7 @@ def _place_geno_file(src, dst, overwrite=True):
 
 
 def _process_bim_fam(geno_out_dir):
-    """Strip composite IDs in .bim column 2 and normalize .fam. Symlinks are skipped: the
-    source .bed is never rewritten."""
+    """Strip composite IDs in .bim column 2 and pad .fam to 6 columns. Symlinks are skipped."""
     for root, _, files in os.walk(geno_out_dir):
         for f in files:
             path = os.path.join(root, f)
@@ -117,8 +129,7 @@ def _process_bim_fam(geno_out_dir):
 
 
 def organize_genotype_files(geno_dir, output_root, pop_name, geno_cfg=None):
-    """Place a population's genotype into <output_root>/genotypes/<pop>: symlink each .bed,
-    copy and strip the .bim, normalize the .fam. Detects merged vs per-chromosome panels."""
+    """Place a population's genotype (merged or per-chromosome) into <output_root>/genotypes/<pop>."""
     geno_dir = str(geno_dir)
     out_dir = os.path.join(str(output_root), "genotypes", pop_name)
     os.makedirs(out_dir, exist_ok=True)
@@ -137,7 +148,7 @@ def organize_genotype_files(geno_dir, output_root, pop_name, geno_cfg=None):
                 print(f"Error: Missing {ext} in {geno_dir}")
                 continue
             _place_geno_file(os.path.join(geno_dir, files[0]), os.path.join(out_dir, files[0]))
-    elif mode in ("per_chrom", "per_chromosome"):
+    elif mode in ("per_chrom", "per_chromosome", "multi_chromosome"):
         print(f"[{pop_name}] per-chromosome genotype panel")
         for chrom in [str(i) for i in range(1, 23)]:
             chr_dir = os.path.join(out_dir, f"chr{chrom}")
@@ -162,6 +173,7 @@ def load_config(path: str) -> dict:
 
 
 def find_column(df: pd.DataFrame, name: str) -> str | None:
+    """Case-insensitive column lookup."""
     if name in df.columns:
         return name
     lower = {c.lower(): c for c in df.columns}
@@ -177,10 +189,12 @@ def read_sumstats_file(path: str) -> pd.DataFrame:
 
 
 def apply_column_mappings(df: pd.DataFrame, mappings: dict, skip_missing: bool) -> pd.DataFrame:
+    """Rename source columns to standardized names."""
     rename = {}
     missing = []
     for std_name, src_name in mappings.items():
-        if std_name not in RENAMABLE_COLS:
+        # A blank value means unmapped (e.g. A2 is derived later from the composite SNP ID).
+        if src_name is None or str(src_name).strip() == "":
             continue
         actual = find_column(df, src_name)
         if actual is None:
@@ -192,35 +206,34 @@ def apply_column_mappings(df: pd.DataFrame, mappings: dict, skip_missing: bool) 
     return df.rename(columns=rename)
 
 
-def derive_rs_id(snp_series: pd.Series) -> pd.Series:
-    """Extract leading rsID token from `rsXXX:BP:REF:ALT` or pass through if no colons."""
-    s = snp_series.astype(str)
-    return s.where(~s.str.contains(":", regex=False), s.str.split(":", n=1, expand=True)[0])
-
-
 def clean_sumstats(df: pd.DataFrame, pop_name: str) -> pd.DataFrame:
-    missing_std = [c for c in RENAMABLE_COLS if c not in df.columns]
+    """Coerce types, drop bad rows, dedupe SNPs. Returns the 5 output columns."""
+    # Without an A2 column, derive A2 from the composite ID before stripping the ID.
+    if ("A2" not in df.columns or df["A2"].isna().all()) and {"SNP", "A1"} <= set(df.columns):
+        df = df.copy()
+        df["A2"] = [derive_a2_from_id(s, a) for s, a in zip(df["SNP"], df["A1"])]
+    if "SNP" in df.columns:
+        df = df.copy()
+        df["SNP"] = uniquify_ids([strip_composite_id(x) for x in df["SNP"]])
+
+    missing_std = [c for c in REQUIRED_OUTPUT_COLS if c not in df.columns]
     if missing_std:
         raise ValueError(f"{pop_name}: missing standardized columns after rename: {missing_std}")
 
-    df = df[RENAMABLE_COLS].copy()
+    df = df[REQUIRED_OUTPUT_COLS].copy()
     df["A1"] = df["A1"].astype(str).str.upper().str.replace(r"[^ACGT]", "", regex=True)
+    df["A2"] = df["A2"].astype(str).str.upper().str.replace(r"[^ACGT]", "", regex=True)
     df["BETA"] = pd.to_numeric(df["BETA"], errors="coerce")
-    df["SE"] = pd.to_numeric(df["SE"], errors="coerce")
     df["P"] = pd.to_numeric(df["P"], errors="coerce")
-    df["BP"] = pd.to_numeric(df["BP"], errors="coerce").astype("Int64")
-    df["CHR"] = df["CHR"].astype(str).str.replace(r"^chr", "", regex=True, case=False)
-
-    df["rs_id"] = derive_rs_id(df["SNP"])
 
     before = len(df)
-    df = df.dropna(subset=["CHR", "SNP", "BP", "A1", "BETA", "SE", "P"])
-    df = df[(df["A1"].str.len() == 1)]
+    df = df.dropna(subset=REQUIRED_OUTPUT_COLS)
+    df = df[(df["A1"].str.len() == 1) & (df["A2"].str.len() == 1)]
     df = df[(df["P"] > 0) & (df["P"] <= 1)]
     df = df.drop_duplicates(subset=["SNP"])
     after = len(df)
     print(f"[{pop_name}] cleaned sumstats: {after}/{before} SNPs kept")
-    return df[REQUIRED_OUTPUT_COLS]
+    return df
 
 
 def process_sumstats(input_path: str, output_root: Path, pop_name: str,
@@ -286,6 +299,7 @@ def process_phenotype(input_path: str, output_root: Path, pop_name: str,
             if os.path.isfile(os.path.join(input_path, f)) and f.lower().endswith(exts)
         )
         if not candidates:
+            # Phenotype files sometimes have no extension.
             candidates = sorted(
                 os.path.join(input_path, f) for f in os.listdir(input_path)
                 if os.path.isfile(os.path.join(input_path, f))
@@ -321,39 +335,41 @@ def process_phenotype(input_path: str, output_root: Path, pop_name: str,
                     print(f"[{pop_name}] -> {out_file} (binary: {bin_present})")
 
 
+def _config_path_from_argv(argv):
+    """Config path from `--config <file>` (or `--config=<file>`) or a single positional argument."""
+    import argparse
+    ap = argparse.ArgumentParser(description="Non-interactive formatting driven by a JSON config.")
+    ap.add_argument("config_pos", nargs="?", help="config file (positional form)")
+    ap.add_argument("--config", dest="config_opt", help="config file")
+    a = ap.parse_args(argv)
+    path = a.config_opt or a.config_pos
+    if not path:
+        ap.error("give the config file with --config <file>")
+    return path
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Preprocess GWAS (and optionally phenotypes, genotypes) for CT-SLEB")
-    parser.add_argument("--config", required=True, help="JSON config, see preprocess/configs/ctsleb.sample_data.json")
-    config = load_config(parser.parse_args().config)
-    pre = config["ctsleb"]["pre_processing"]
+    config = load_config(_config_path_from_argv(sys.argv[1:]))
+    pre = config["jointprs"]["pre_processing"]
 
     output_root = Path(pre["output_dir"])
     output_root.mkdir(parents=True, exist_ok=True)
     options = pre.get("options", {})
 
     target_pop = pre["target_population"]
-    source_pop = pre.get("source_population")
+    source_pop = pre["source_population"]
 
     cm = pre.get("column_mappings", {})
     if not cm:
-        raise KeyError("ctsleb.pre_processing.column_mappings is required")
-
-    same_pop = (
-        source_pop is not None
-        and source_pop["name"] == target_pop["name"]
-        and source_pop.get("sumstats_path") == target_pop["sumstats_path"]
-    )
+        raise KeyError("jointprs.pre_processing.column_mappings is required")
 
     print(f"=== Sumstats: {target_pop['name']} (target) ===")
     process_sumstats(target_pop["sumstats_path"], output_root,
                      target_pop["name"], cm, options)
 
-    if source_pop and not same_pop:
-        print(f"=== Sumstats: {source_pop['name']} (source) ===")
-        process_sumstats(source_pop["sumstats_path"], output_root,
-                         source_pop["name"], cm, options)
-    elif same_pop:
-        print("(source mirrors target - skipping duplicate sumstats)")
+    print(f"=== Sumstats: {source_pop['name']} (source) ===")
+    process_sumstats(source_pop["sumstats_path"], output_root,
+                     source_pop["name"], cm, options)
 
     pheno_cfg = pre.get("phenotype_config", {})
     if pheno_cfg:
@@ -361,23 +377,22 @@ def main() -> int:
         process_phenotype(target_pop["phenotype_path"], output_root,
                           target_pop["name"],
                           pheno_cfg.get("target_population", {}), options)
-        if source_pop and not same_pop:
-            print(f"=== Phenotype: {source_pop['name']} (source) ===")
-            process_phenotype(source_pop["phenotype_path"], output_root,
-                              source_pop["name"],
-                              pheno_cfg.get("source_population", {}), options)
+        print(f"=== Phenotype: {source_pop['name']} (source) ===")
+        process_phenotype(source_pop["phenotype_path"], output_root,
+                          source_pop["name"],
+                          pheno_cfg.get("source_population", {}), options)
 
-    # Genotypes are processed only when a genotype_path is configured.
+    # Genotypes are optional: placed only when a genotype_path is configured.
     geno_cfg = pre.get("genotype_config", {})
     seen_geno = set()
-    for pop in [target_pop] + ([source_pop] if source_pop else []):
+    for pop in (target_pop, source_pop):
         gp = pop.get("genotype_path")
         if gp and pop["name"] not in seen_geno and os.path.isdir(gp):
             seen_geno.add(pop["name"])
             print(f"=== Genotype: {pop['name']} ===")
             organize_genotype_files(gp, output_root, pop["name"], geno_cfg)
 
-    print(f"\nCT-SLEB preprocessing complete. Output: {output_root}")
+    print(f"\nJointPRS formatting complete. Output: {output_root}")
     return 0
 
 

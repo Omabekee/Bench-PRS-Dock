@@ -5,7 +5,7 @@ input format of XPASS and XPASS+ (SNP A1 A2 N Z). Settings are read from the "xp
 "xpass_plus" key of a JSON config. Outputs go to the config's output_dir.
 
 Usage (from examples/input_prep/):
-    python preprocess/xpass_format.py --config preprocess/configs/xpass.sample_data.json
+    python xpass_format.py --config configs/xpass.sample_data.json
 """
 import os
 import gzip
@@ -233,7 +233,7 @@ def _apply_dataset_prefix_to_xpass(cfg):
 
 def load_xpass_config():
     parser = argparse.ArgumentParser(
-        description="XPASS non-interactive preprocessing",
+        description="XPASS non-interactive formatting",
         formatter_class=argparse.RawTextHelpFormatter
     )
     parser.add_argument("--config", required=True, help="Path to XPASS config.json")
@@ -257,7 +257,7 @@ def load_xpass_config():
     geno_cfg = pre.get("genotype_config", {}) or {}
     cov_cfg = pre.get("covariate_config", {}) or {}
     opts = pre.get("options", {}) or {}
-    out_dir = pre.get("output_dir") or os.path.join(os.getcwd(), "results", "preprocessed_data", "preprocessed_xpass_output")
+    out_dir = pre.get("output_dir") or os.path.join("data", "formatted", "xpass")
 
     os.makedirs(out_dir, exist_ok=True)
 
@@ -284,12 +284,12 @@ def load_xpass_config():
     }
 
 
-print("Preprocessing data for XPASS...")
+print("Formatting data for XPASS...")
 
 
 def detect_and_rename_columns(df, pop_name, mapping, fixed_N_value=None, skip_missing=False):
     """
-    Non-interactive: standardize columns for XPASS preprocessing using provided mapping
+    Non-interactive: standardize columns for XPASS formatting using provided mapping
     and optional fixed_N_value if N column is absent.
     """
 
@@ -430,7 +430,7 @@ def process_sumstats_folder(path, out_base, pop_name, mapping, fixed_N_value=Non
 
 def process_covariates_noninteractive(cfg):
     """
-    Non-interactive covariate preprocessing for XPASS.
+    Non-interactive covariate formatting for XPASS.
     Handles headers, ID columns, intercepts, and saves numeric-only matrix.
     """
     cov_cfg = cfg["cov_cfg"]
@@ -440,7 +440,7 @@ def process_covariates_noninteractive(cfg):
         "target_population", "auxiliary_population", "validation_population"
     ])
     if not has_cov:
-        print("No covariate files provided - skipping covariate preprocessing.\n")
+        print("No covariate files provided - skipping covariate formatting.\n")
         return
     os.makedirs(out_dir, exist_ok=True)
 
@@ -510,7 +510,7 @@ def process_covariates_noninteractive(cfg):
     if not processed:
         print("No valid covariate files processed (none provided).\n")
     else:
-        print("Covariate preprocessing complete.\n")
+        print("Covariate formatting complete.\n")
 
 
 # --- Genotypes / reference panels ---
@@ -688,10 +688,10 @@ def process_genotype_ref_panels(cfg):
         if do_merge and mode == "per_chromosome":
             _merge_per_chr_genotype(geno_out, pop_name, plink_bin)
 
-        print(f"Reference panel preprocessing complete for {pop_name}\n")
+        print(f"Reference panel formatting complete for {pop_name}\n")
 
 if __name__ == "__main__":
-    print("\nStarting XPASS Non-Interactive Preprocessing...\n")
+    print("\nStarting XPASS Non-Interactive Formatting...\n")
 
     cfg = load_xpass_config()
     print(f"Loaded configuration. Output directory: {cfg['output_dir']}\n")
@@ -706,13 +706,13 @@ if __name__ == "__main__":
         elif path:
             print(f"Warning: sumstats_path not found for {pop['name']}: {path}")
 
-    print("\n=== Step 2: Reference Panel / Genotype Preprocessing ===")
+    print("\n=== Step 2: Reference Panel / Genotype Formatting ===")
     process_genotype_ref_panels(cfg)
 
-    print("\n=== Step 3: Covariate Preprocessing ===")
+    print("\n=== Step 3: Covariate Formatting ===")
     process_covariates_noninteractive(cfg)
 
-    print("\n=== Step 4: Summary Statistics Preprocessing ===")
+    print("\n=== Step 4: Summary Statistics Formatting ===")
     for idx, pop in enumerate(cfg["populations"]):
         pop_name = pop["name"]
         mapping = cfg["mappings_by_pop"].get(pop_name, {})
@@ -730,7 +730,7 @@ if __name__ == "__main__":
             replicate=cfg["options"].get("replicate")
         )
 
-    print("\nXPASS Preprocessing Completed Successfully!\n")
+    print("\nXPASS Formatting Completed Successfully!\n")
     print("Output structure:")
     print(f"  - {os.path.join(cfg['output_dir'], 'sumstats')}")
     print(f"  - {os.path.join(cfg['output_dir'], 'genotypes')}")

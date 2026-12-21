@@ -1,20 +1,21 @@
 {
   "tools_to_run": [
-    "prscsx"
+    "tlprs"
   ],
-  "prscsx": {
+  "tlprs": {
     "pre_processing": {
       "populations": [
         {
           "name": "AFR",
           "type": "target",
           "sumstats_path": "data/sample_data/pop_AFR/sumstats",
-          "genotype_path": "data/sample_data/pop_AFR/genotypes",
-          "phenotype_path": "data/sample_data/pop_AFR/phenotypes/AFR_test.dat",
+          "genotype_path": "",
+          "phenotype_path": "",
           "covariate_path": ""
         },
         {
           "name": "EUR",
+          "type": "base",
           "sumstats_path": "data/sample_data/pop_EUR/sumstats",
           "genotype_path": "",
           "phenotype_path": "",
@@ -26,49 +27,53 @@
           "AFR": {
             "SNP": "id",
             "A1": "a1",
-            "A2": "ref",
             "BETA": "beta",
+            "N": "obs_ct",
             "P": "p"
           },
           "EUR": {
             "SNP": "id",
             "A1": "a1",
-            "A2": "ref",
-            "BETA": "beta",
-            "P": "p"
+            "BETA": "beta"
           }
+        }
+      },
+      "fixed_N": {
+        "by_population": {
+          "AFR": "",
+          "EUR": ""
         }
       },
       "phenotype_config": {
         "by_population": {
           "AFR": {
-            "binary_traits": [
-              "y.binary"
-            ],
-            "quantitative_traits": [
-              "y"
-            ]
+            "binary_traits": [],
+            "quantitative_traits": [],
+            "covariates": []
           },
           "EUR": {
             "binary_traits": [],
-            "quantitative_traits": []
+            "quantitative_traits": [],
+            "covariates": []
           }
         },
-        "covariate_id_mapping": {}
+        "covariate_id_mapping": {
+          "fid": "FID",
+          "iid": "IID"
+        }
       },
       "genotype_config": {
-        "file_type": "multi_chromosome"
+        "file_type": "auto"
       },
-      "sumstats_file_type": "multi_chromosome",
       "options": {
-        "evaluation_type": "binary",
         "process_binary_phenotypes": false,
         "process_quantitative_phenotypes": false,
         "skip_missing_columns": false,
         "overwrite_existing": true,
-        "sumstats_strict_single": false
+        "genotype_missingness": "drop",
+        "plink_bin": ""
       },
-      "output_dir": "data/preprocessed/prscsx"
+      "output_dir": "data/formatted/tlprs"
     }
   }
 }

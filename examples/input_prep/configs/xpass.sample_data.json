@@ -49,7 +49,7 @@
         "skip_missing_columns": false,
         "overwrite_existing": true
       },
-      "output_dir": "data/preprocessed/xpass"
+      "output_dir": "data/formatted/xpass"
     }
   }
 }

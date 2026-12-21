@@ -12,7 +12,7 @@
         "sumstats_path": "data/sample_data/pop_EUR/sumstats",
         "phenotype_path": ""
       },
-      "output_dir": "data/preprocessed/ctsleb",
+      "output_dir": "data/formatted/ctsleb",
       "column_mappings": {
         "SNP": "ID", "CHR": "#CHROM", "BP": "POS", "A1": "A1",
         "BETA": "BETA", "SE": "SE", "P": "P"

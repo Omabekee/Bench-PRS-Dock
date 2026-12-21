@@ -6,7 +6,7 @@ file (FID IID <trait>) restricted to individuals in the target .fam, and a SNP l
 The SNP list is copied as given; choosing the SNPs is a study-design step.
 
 Usage (from examples/input_prep/):
-    python preprocess/xpblup_format.py --config preprocess/configs/xpblup.sample_data.json
+    python xpblup_format.py --config configs/xpblup.sample_data.json
 """
 from __future__ import annotations
 
@@ -143,7 +143,7 @@ def process_phenotype(input_path: str, output_root: Path, target_pop_name: str,
     overwrite = options.get("overwrite_existing", True)
 
     if not (process_bin or process_quant):
-        raise ValueError("xpblup preprocessor needs at least one of binary/quantitative trait processing enabled")
+        raise ValueError("xpblup formatter needs at least one of binary/quantitative trait processing enabled")
 
     if not os.path.exists(input_path):
         raise FileNotFoundError(f"phenotype path not found: {input_path}")
@@ -285,7 +285,7 @@ def main() -> int:
     print("=== SNP list ===")
     copy_snp_list(pre.get("snp_list_path"), output_root, options)
 
-    print(f"\nXP-BLUP preprocessing complete. Output: {output_root}")
+    print(f"\nXP-BLUP formatting complete. Output: {output_root}")
     print(f"   Merged genotypes (canonical): {canonical_dir}")
     return 0
 

@@ -4,7 +4,7 @@ into the format SDPRX expects: SNP A1 A2 N Z per population. Driven by a JSON co
 the column names of the raw files; writes to the config's output_dir.
 
 Usage (from examples/input_prep/):
-    python preprocess/sdprx_format.py --config preprocess/configs/sdprx.sample_data.json
+    python sdprx_format.py --config configs/sdprx.sample_data.json
 """
 import json
 import os
@@ -15,7 +15,7 @@ import gzip
 import zipfile
 import shutil
 
-print("Preprocessing data for SDPRX (Non-interactive mode)...")
+print("Formatting data for SDPRX (Non-interactive mode)...")
 
 # Composite SNP IDs (rsXXXX:BP:REF:ALT) are stripped to the plain rsID, because SDPRX matches
 # SNP IDs to its rsID-based LD reference. Only rs\d+: IDs are stripped; position IDs such as
@@ -535,7 +535,7 @@ def main():
     if valid_cov == 0:
         print("Warning: No valid covariate paths provided for any population. Proceeding without covariates.")
 
-    print("\nAll SDPRX preprocessing complete. Output saved to:", outdir)
+    print("\nAll SDPRX formatting complete. Output saved to:", outdir)
 
 
 if __name__=="__main__":

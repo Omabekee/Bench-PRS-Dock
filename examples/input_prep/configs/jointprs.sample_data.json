@@ -14,7 +14,7 @@
         "sumstats_path": "data/sample_data/pop_EUR/sumstats",
         "phenotype_path": ""
       },
-      "output_dir": "data/preprocessed/jointprs",
+      "output_dir": "data/formatted/jointprs",
       "column_mappings": {
         "SNP": "id",
         "A1": "a1",

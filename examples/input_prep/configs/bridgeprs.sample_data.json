@@ -14,7 +14,7 @@
         "genotype_path": "data/sample_data/pop_EUR/genotypes",
         "phenotype_path": "data/sample_data/pop_EUR/phenotypes/EUR_test.dat"
       },
-      "output_dir": "data/preprocessed/bridgeprs",
+      "output_dir": "data/formatted/bridgeprs",
       "column_mappings": {
         "CHR": "#chrom", "ID": "id", "PS": "pos", "A1": "a1", "REF": "ref",
         "BETA": "beta", "SE": "se", "P": "p", "N": "obs_ct"

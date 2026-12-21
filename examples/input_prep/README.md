@@ -2,7 +2,7 @@
 
 These scripts put GWAS summary statistics into the input format of each tool.
 Some also copy the genotype and phenotype files a tool needs. Each script reads
-one JSON config in `preprocess/configs/` and writes to `data/preprocessed/<tool>/`.
+one JSON config in `configs/` and writes to `data/formatted/<tool>/`.
 
 The configs use the public sample data described below. To use your own data,
 copy a config and change its paths and column names.
@@ -49,7 +49,7 @@ PRS-CSx reads one summary statistics file per population with the columns
 `SNP A1 A2 BETA P`.
 
 ```bash
-python preprocess/prscsx_format.py --config preprocess/configs/prscsx.sample_data.json
+python prscsx_format.py --config configs/prscsx.sample_data.json
 ```
 
 A line of the raw AFR GWAS (`AFR.chr1.glm.linear.gz`):
@@ -59,7 +59,7 @@ A line of the raw AFR GWAS (`AFR.chr1.glm.linear.gz`):
 1 1062638 rs9442373 A C C 0.521075 ADD 20000 0.00378199 0.0100226 0.377349 0.705919 .
 ```
 
-The same SNP in the PRS-CSx file (`data/preprocessed/prscsx/sumstats/AFR/AFR.chr1.glm.linear.txt`):
+The same SNP in the PRS-CSx file (`data/formatted/prscsx/sumstats/AFR/AFR.chr1.glm.linear.txt`):
 
 ```
 SNP        A1  A2  BETA        P
@@ -69,7 +69,7 @@ rs9442373  C   A   0.00378199  0.705919
 The script writes:
 
 ```
-data/preprocessed/prscsx/
+data/formatted/prscsx/
 ├── sumstats/AFR/   AFR.chr<N>.glm.linear.txt, one per chromosome
 ├── sumstats/EUR/   EUR.chr<N>.glm.linear.txt, one per chromosome
 └── genotypes/AFR/  chr<N>/chr<N>.{bed,bim,fam}, the target genotypes
@@ -82,14 +82,14 @@ The config maps the GWAS columns to the names PRS-CSx needs
 
 | Tool | Command | Summary statistics written |
 |---|---|---|
-| PRSice-2 | `python preprocess/prsice_format.py --config preprocess/configs/prsice.sample_data.json` | `SNP CHR BP A1 A2 BETA P`, plus target genotypes |
-| XPASS and XPASS+ | `python preprocess/xpass_format.py --config preprocess/configs/xpass.sample_data.json` | `SNP A1 A2 N Z`, plus genotypes. One script serves both tools. |
-| TL-PRS | `python preprocess/tlprs_format.py --config preprocess/configs/tlprs.sample_data.json` | `SNP A1 beta N p` |
-| JointPRS | `python preprocess/jointprs_format.py --config preprocess/configs/jointprs.sample_data.json` | `SNP A1 A2 BETA P` |
-| BridgePRS | `python preprocess/bridgeprs_format.py --config preprocess/configs/bridgeprs.sample_data.json` | `CHR ID PS A1 REF BETA SE P N`, plus genotypes and phenotypes |
-| CT-SLEB | `python preprocess/ctsleb_format.py --config preprocess/configs/ctsleb.sample_data.json` | `CHR SNP BP A1 BETA SE P rs_id` |
-| SDPRX | `python preprocess/sdprx_format.py --config preprocess/configs/sdprx.sample_data.json` | `SNP A1 A2 N Z`, plus target genotypes and phenotypes |
-| XP-BLUP | `python preprocess/xpblup_format.py --config preprocess/configs/xpblup.sample_data.json` | None. See below. |
+| PRSice-2 | `python prsice_format.py --config configs/prsice.sample_data.json` | `SNP CHR BP A1 A2 BETA P`, plus target genotypes |
+| XPASS and XPASS+ | `python xpass_format.py --config configs/xpass.sample_data.json` | `SNP A1 A2 N Z`, plus genotypes. One script serves both tools. |
+| TL-PRS | `python tlprs_format.py --config configs/tlprs.sample_data.json` | `SNP A1 beta N p` |
+| JointPRS | `python jointprs_format.py --config configs/jointprs.sample_data.json` | `SNP A1 A2 BETA P` |
+| BridgePRS | `python bridgeprs_format.py --config configs/bridgeprs.sample_data.json` | `CHR ID PS A1 REF BETA SE P N`, plus genotypes and phenotypes |
+| CT-SLEB | `python ctsleb_format.py --config configs/ctsleb.sample_data.json` | `CHR SNP BP A1 BETA SE P rs_id` |
+| SDPRX | `python sdprx_format.py --config configs/sdprx.sample_data.json` | `SNP A1 A2 N Z`, plus target genotypes and phenotypes |
+| XP-BLUP | `python xpblup_format.py --config configs/xpblup.sample_data.json` | None. See below. |
 
 ### XP-BLUP
 
@@ -119,7 +119,7 @@ EOF
 This writes 327 SNPs. The script then writes:
 
 ```
-data/preprocessed/xpblup/
+data/formatted/xpblup/
 ├── genotypes/AFR/  AFR_combined.{bed,bim,fam}, all chromosomes in one file
 ├── genotypes/EUR/  EUR_combined.{bed,bim,fam}
 ├── phenotypes/     AFR_phenotype.tsv (FID IID y.binary)

@@ -7,7 +7,7 @@ writes phenotype files with the chosen traits. Driven by a JSON config with the
 column names of the raw files; writes to the config's output_dir.
 
 Usage (from examples/input_prep/):
-    python preprocess/bridgeprs_format.py --config preprocess/configs/bridgeprs.sample_data.json
+    python bridgeprs_format.py --config configs/bridgeprs.sample_data.json
 """
 import argparse
 import json
@@ -18,7 +18,7 @@ import gzip
 import zipfile
 import shutil
 
-print("Preprocessing data for BridgePRS (Non-interactive mode)...")
+print("Formatting data for BridgePRS (Non-interactive mode)...")
 
 # Composite SNP IDs (rsXXXX:BP:REF:ALT) are stripped to the plain rsID, because BridgePRS
 # clumps against an rsID-based reference. Only rs\d+: IDs are stripped; position IDs such as
@@ -334,8 +334,8 @@ def handle_pheno_input(pheno_path, output_dir, pop_name, pheno_cfg, overwrite_ex
 
 # --- Main ---
 def main():
-    parser = argparse.ArgumentParser(description="Preprocess GWAS, genotypes and phenotypes for BridgePRS")
-    parser.add_argument("--config", required=True, help="JSON config, see preprocess/configs/bridgeprs.sample_data.json")
+    parser = argparse.ArgumentParser(description="Format GWAS, genotypes and phenotypes for BridgePRS")
+    parser.add_argument("--config", required=True, help="JSON config, see configs/bridgeprs.sample_data.json")
     args = parser.parse_args()
     config = load_config(args.config)["bridgeprs"]["pre_processing"]
 
@@ -376,7 +376,7 @@ def main():
         pheno_cfg["source_population"], overwrite_existing=overwrite_existing
     )
 
-    print(f"\nAll preprocessing for BridgePRS complete. Results saved to: {outdir}")
+    print(f"\nAll formatting for BridgePRS complete. Results saved to: {outdir}")
 
 if __name__=="__main__":
     main()

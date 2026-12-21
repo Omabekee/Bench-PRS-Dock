@@ -12,8 +12,8 @@
         "genotype_path": "data/sample_data/pop_EUR/genotypes"
       },
       "snp_list_path": "data/xpblup_c1_snplist.txt",
-      "canonical_genotype_dir": "data/preprocessed/xpblup/genotypes",
-      "output_dir": "data/preprocessed/xpblup",
+      "canonical_genotype_dir": "data/formatted/xpblup/genotypes",
+      "output_dir": "data/formatted/xpblup",
       "phenotype_config": {
         "target_population": {
           "binary_traits": ["y.binary"],

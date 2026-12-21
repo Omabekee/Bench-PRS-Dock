@@ -16,7 +16,7 @@
         "covariate_path": "",
         "genotype_path": ""
       },
-      "output_dir": "data/preprocessed/sdprx",
+      "output_dir": "data/formatted/sdprx",
       "column_mappings": {
         "SNP": "ID",
         "A1": "A1",

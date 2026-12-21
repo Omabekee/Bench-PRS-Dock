@@ -16,7 +16,7 @@
         "genotype_path": "data/sample_data/pop_EUR/genotypes",
         "phenotype_path": "data/sample_data/pop_EUR/phenotypes/EUR_test.dat"
       },
-      "output_dir": "data/preprocessed/prsice",
+      "output_dir": "data/formatted/prsice",
       "column_mappings": {
         "SNP": "id",
         "CHR": "#chrom",

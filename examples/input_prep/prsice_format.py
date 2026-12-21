@@ -5,7 +5,7 @@ input format of PRSice-2 (SNP CHR BP A1 A2 BETA P). Column names of the raw file
 from a JSON config. Outputs go to the config's output_dir.
 
 Usage (from examples/input_prep/):
-    python preprocess/prsice_format.py --config preprocess/configs/prsice.sample_data.json
+    python prsice_format.py --config configs/prsice.sample_data.json
 """
 import argparse
 import os
@@ -17,7 +17,7 @@ import zipfile
 import shutil
 import json
 
-print("Preprocessing data for PRSice (Non-interactive mode)...")
+print("Formatting data for PRSice (Non-interactive mode)...")
 
 # --- Composite SNP IDs ---
 # Some datasets use composite SNP IDs (rsXXXX:BP:REF:ALT). These are stripped to the plain rsID.
@@ -396,7 +396,7 @@ def detect_pheno_file(pheno_path):
     raise ValueError("ERROR! Could not parse phenotype file.")
 
 def main():
-    parser = argparse.ArgumentParser(description="Preprocess inputs for PRSice.")
+    parser = argparse.ArgumentParser(description="Format inputs for PRSice.")
     parser.add_argument("--config", required=True)
     args = parser.parse_args()
 
@@ -542,10 +542,10 @@ def main():
                 except Exception as e:
                     print(f"Error processing source phenotype file: {e}")
 
-        print(f"\nAll preprocessing for PRSice complete and saved to: {output_dir}")
+        print(f"\nAll formatting for PRSice complete and saved to: {output_dir}")
 
     except Exception as e:
-        print(f"FATAL: An unexpected error occurred during preprocessing: {e}")
+        print(f"FATAL: An unexpected error occurred during formatting: {e}")
         import traceback
         traceback.print_exc()
         sys.exit(1)

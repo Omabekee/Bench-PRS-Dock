@@ -5,7 +5,7 @@ into the format TL-PRS expects: SNP A1 beta N p (target) and SNP A1 BETA (base G
 Driven by a JSON config with the column names of the raw files; writes to the config's output_dir.
 
 Usage (from examples/input_prep/):
-    python preprocess/tlprs_format.py --config preprocess/configs/tlprs.sample_data.json
+    python tlprs_format.py --config configs/tlprs.sample_data.json
 """
 import os
 import sys
@@ -581,7 +581,7 @@ def handle_pheno_input_noninteractive(pheno_path, output_dir, pop_name, pop_phen
 def _config_path_from_argv(argv):
     """Config path from `--config <file>` (or `--config=<file>`) or a single positional argument."""
     import argparse
-    ap = argparse.ArgumentParser(description="Non-interactive preprocessing driven by a JSON config.")
+    ap = argparse.ArgumentParser(description="Non-interactive formatting driven by a JSON config.")
     ap.add_argument("config_pos", nargs="?", help="config file (positional form)")
     ap.add_argument("--config", dest="config_opt", help="config file")
     a = ap.parse_args(argv)
@@ -633,7 +633,7 @@ def main():
         skip_missing=opts.get("skip_missing_columns", False)
     )
 
-    print(f"\nTL-PRS sumstats preprocessing complete. Outputs in: {out_dir}")
+    print(f"\nTL-PRS sumstats formatting complete. Outputs in: {out_dir}")
 
     geno_cfg = cfg.get("genotype_config", {}) or {}
     overwrite = bool(opts.get("overwrite_existing", False))
@@ -641,7 +641,7 @@ def main():
     miss_mode = str(opts.get("genotype_missingness", "none")).lower()
     symlink_bed = (miss_mode == "none")
 
-    print(f"\n=== Step: Genotype preprocessing (.bed {'symlinked' if symlink_bed else 'copied'} + normalize) ===")
+    print(f"\n=== Step: Genotype formatting (.bed {'symlinked' if symlink_bed else 'copied'} + normalize) ===")
 
     for pop in pops:
         pop_name = pop["name"]
@@ -661,7 +661,7 @@ def main():
         process_bim_fam_in_place(out_pop_geno)
         handle_genotype_missingness(out_pop_geno, opts.get("genotype_missingness", "none"), opts)
 
-    print("\n=== Step: Phenotype preprocessing (traits + covariates inside output) ===")
+    print("\n=== Step: Phenotype formatting (traits + covariates inside output) ===")
 
     pheno_by_pop = (cfg.get("phenotype_config", {}).get("by_population", {}) or {})
 
