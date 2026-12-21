@@ -1,5 +1,5 @@
 #!/bin/sh
-# /usr/local/bin/xpblup-help - usage helper (default CMD of chiomab/xpblup:v1.1)
+# /usr/local/bin/xpblup-help - usage helper (default CMD of chiomab/xpblup:v1.2)
 # Description/usage quoted verbatim from the XP-BLUP README (github.com/tanglab/XP-BLUP).
 cat <<'EOF'
 ==================================================================
@@ -33,7 +33,7 @@ OPTIONS  (from the XP-BLUP README)
 EXAMPLE  (bind-mount your data; this image bundles plink + gcta64)
   docker run --rm \
     -v /path/data:/data -v "$PWD/out":/work \
-    chiomab/xpblup:v1.1 \
+    chiomab/xpblup:v1.2 \
     ./xpblup.sh \
       --plink=/usr/local/bin/plink --gcta=/usr/local/bin/gcta64 \
       --pheno=/data/train.pheno \
@@ -41,13 +41,13 @@ EXAMPLE  (bind-mount your data; this image bundles plink + gcta64)
       --snplist=/data/metaExtract.txt \
       --outdir=/work --outprefix=xpblup
     # writes : <outdir>/<outprefix>.predict.profile
-  # native tool help : docker run --rm chiomab/xpblup:v1.1 ./xpblup.sh --help
+  # native tool help : docker run --rm chiomab/xpblup:v1.2 ./xpblup.sh --help
 
 SELF-CHECK (verify the image's internal dependencies)
-  docker run --rm chiomab/xpblup:v1.1 goss -g /goss.yaml validate
+  docker run --rm chiomab/xpblup:v1.2 goss -g /goss.yaml validate
 
 TOOL      XP-BLUP  ·  https://github.com/tanglab/XP-BLUP  ·  plink 1.9, gcta64
-IMAGE     chiomab/xpblup:v1.1
+IMAGE     chiomab/xpblup:v1.2
 MAINTAINER  Chioma Oselu  <chiomabonyido@gmail.com>  - questions / issues
           (upstream XP-BLUP: huatang@stanford.edu / hyfang@stanford.edu)
 ==================================================================

@@ -1,4 +1,4 @@
-# goss spec - chiomab/xpblup:v1.1 internal dependency validation
+# goss spec - chiomab/xpblup:v1.2 internal dependency validation
 file:
   /usr/local/bin/xpblup-help:
     exists: true

@@ -1,5 +1,5 @@
 #!/bin/sh
-# /usr/local/bin/prsice-help  -  bundled usage helper (default CMD of chiomab/prsice:v1.1)
+# /usr/local/bin/prsice-help  -  bundled usage helper (default CMD of chiomab/prsice:v1.3)
 # Adapted from the PRSice-2 documentation (https://choishingwan.github.io/PRSice/).
 cat <<'EOF'
 ==================================================================
@@ -43,7 +43,7 @@ EXAMPLE (bind-mount your data)
     -v /path/geno_dir:/data/geno \
     -v /path/pheno.txt:/data/pheno.txt \
     -v "$PWD/out":/output \
-    chiomab/prsice:v1.1 \
+    chiomab/prsice:v1.3 \
     Rscript /usr/local/bin/PRSice.R --dir /output \
       --prsice /usr/local/bin/PRSice --base /data/sumstats.txt \
       --target /data/geno/AFR_geno --pheno /data/pheno.txt \
@@ -51,11 +51,11 @@ EXAMPLE (bind-mount your data)
       --thread 4 --out /output/PRSice
 
 SELF-CHECK (verify the image's internal dependencies)
-  docker run --rm chiomab/prsice:v1.1 goss -g /goss.yaml validate
+  docker run --rm chiomab/prsice:v1.3 goss -g /goss.yaml validate
 
 VERSION   PRSice 2.3.5   (R 4.1.2, rocker/r-ver base)
 DOCS      https://choishingwan.github.io/PRSice/
-IMAGE     chiomab/prsice:v1.1
+IMAGE     chiomab/prsice:v1.3
 MAINTAINER  Chioma Oselu  <chiomabonyido@gmail.com>  - questions / issues
 ==================================================================
 EOF

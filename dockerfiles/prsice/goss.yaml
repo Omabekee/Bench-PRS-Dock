@@ -1,4 +1,4 @@
-# goss spec - chiomab/prsice:v1.1 internal dependency validation
+# goss spec - chiomab/prsice:v1.3 internal dependency validation
 # run: goss -g /goss.yaml validate   (bundled) OR external against the container
 file:
   /usr/local/bin/PRSice:
@@ -19,8 +19,13 @@ command:
     exit-status: 0
     stdout:
       - "4.1.2"
-  # PRSice's two R dependencies load cleanly
-  "R -q -e 'suppressMessages(library(data.table)); suppressMessages(library(ggplot2))'":
+  # every R package PRSice.R loads is bundled (none fetched from CRAN at runtime)
+  "R -q -e 'for (p in c(\"ggplot2\",\"data.table\",\"optparse\",\"methods\",\"tools\",\"grDevices\",\"RColorBrewer\")) suppressMessages(library(p, character.only=TRUE))'":
+    exit-status: 0
+  # PRSice binary runs as the non-root user (both copies)
+  "PRSice --version":
+    exit-status: 0
+  "/opt/prsice/PRSice_linux --version":
     exit-status: 0
   # the bundled usage helper runs and prints the tool banner
   "/usr/local/bin/prsice-help":

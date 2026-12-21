@@ -1,6 +1,6 @@
 # PRSice-2
 
-**Image:** `chiomab/prsice:v1.1`  
+**Image:** `chiomab/prsice:v1.3`  
 **Method:** Clumping and p-value thresholding (C+T)  
 **Authors:** Shing Wan Choi, Paul F. O'Reilly  
 **GitHub:** https://github.com/choishingwan/PRSice  ·  **Website:** https://choishingwan.github.io/PRSice/  
@@ -20,19 +20,19 @@ PRSice-2 computes polygenic risk scores by clumping and p-value thresholding, an
 
 ## Pull the image
 ```bash
-docker pull chiomab/prsice:v1.1
+docker pull chiomab/prsice:v1.3
 ```
 
 ## Usage
 The image bundles an executable usage helper, `prsice-help.sh` - a usage guide adapted from the tool's original GitHub repository - set as the default command, so it prints when you run the image with no arguments:
 ```bash
-docker run --rm chiomab/prsice:v1.1
+docker run --rm chiomab/prsice:v1.3
 ```
 To run PRSice-2 on your own data, mount your input and output directories and call the tool:
 ```bash
 docker run --rm \
   -v /path/data:/data -v "$PWD/out":/output \
-  chiomab/prsice:v1.1 \
+  chiomab/prsice:v1.3 \
   Rscript /usr/local/bin/PRSice.R --dir /output \
     --prsice /usr/local/bin/PRSice --base /data/sumstats.txt \
     --target /data/geno --pheno /data/pheno.txt --pheno-col PHENO \
@@ -41,7 +41,7 @@ docker run --rm \
 
 ## Self-check
 ```bash
-docker run --rm chiomab/prsice:v1.1 goss -g /goss.yaml validate
+docker run --rm chiomab/prsice:v1.3 goss -g /goss.yaml validate
 ```
 
 ## Citation
