@@ -40,9 +40,27 @@ docker run --rm \
 ```
 
 ## Passing tool parameters
-The image does not fix or hide the tool's parameters. Any option the tool
-accepts natively is passed straight through: add it after the tool command in
-the docker run call, exactly as you would at a native installation.
+The image does not change how the tool works. You can use any option listed in the tool's own documentation.
+
+The Usage command above runs `run_ctsleb.R`, a script added to this image that runs the CT-SLEB steps in order. Some CT-SLEB settings are fixed inside this script: the clumping and thresholding settings passed to `SetParamsFarm()` (window sizes, r2 values, p-value thresholds, threads and memory) and the models used by SuperLearner. To change them, copy the script out of the image, edit it, and run your copy. For example, to run the plink clumping steps with 4 threads:
+```bash
+# 1. Copy the script out of the image
+docker run --rm --entrypoint cat chiomab/ctsleb:v2.1 /usr/local/bin/run_ctsleb.R > run_ctsleb.R
+
+# 2. Edit the SetParamsFarm() line (line 69) to read:
+#    PRS_farm <- SetParamsFarm(plink19_exec = plink19_exec, plink2_exec = plink2_exec, threads = 4)
+
+# 3. Run your copy
+docker run --rm \
+  -v /path/sumstats:/in -v /path/geno:/geno -v /path/ldref:/ref -v "$PWD/out":/work \
+  -v "$PWD/run_ctsleb.R":/scripts/run_ctsleb.R \
+  chiomab/ctsleb:v2.1 \
+  Rscript /scripts/run_ctsleb.R \
+    /in/EUR_sumstats.txt /in/AFR_sumstats.txt \
+    /geno/AFR_tune /geno/AFR_valid /ref/EUR_chr /ref/AFR_chr \
+    /usr/local/bin/plink /usr/local/bin/plink2 /work 42
+```
+The other `SetParamsFarm()` settings are `wc_base_vec`, `r2_vec`, `pthres` and `mem`.
 
 ## Self-check
 ```bash

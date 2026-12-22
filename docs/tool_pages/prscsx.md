@@ -41,9 +41,9 @@ docker run --rm \
 ```
 
 ## Passing tool parameters
-The image does not fix or hide the tool's parameters. Any option the tool
-accepts natively is passed straight through: add it after the tool command in
-the docker run call, exactly as you would at a native installation.
+The image does not change how the tool works. You can use any option listed in the tool's own documentation.
+
+To use an option, add it to the `PRScsx.py` command in the docker run call, the same way you would type it without Docker.
 
 This example adds three PRS-CSx options to the Usage command: `--n_iter` (total MCMC iterations), `--n_burnin` (burn-in iterations) and `--meta=TRUE` (also return combined SNP effect sizes across populations).
 ```bash

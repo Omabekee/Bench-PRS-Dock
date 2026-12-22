@@ -39,9 +39,9 @@ docker run --rm \
 ```
 
 ## Passing tool parameters
-The image does not fix or hide the tool's parameters. Any option the tool
-accepts natively is passed straight through: add it after the tool command in
-the docker run call, exactly as you would at a native installation.
+The image does not change how the tool works. You can use any option listed in the tool's own documentation.
+
+To use an option, add it to the `PRSice.R` command in the docker run call, the same way you would type it without Docker.
 
 This example adds three PRSice-2 options to the Usage command: `--clump-kb` (clumping distance in kb), `--clump-r2` (clumping R2 threshold) and `--maf` (minor allele frequency filter).
 ```bash

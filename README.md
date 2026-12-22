@@ -76,7 +76,7 @@ flowchart TD
 | PRSice-2 | `chiomab/prsice:v1.3` | Clumping + p-value thresholding | [prsice](docs/tool_pages/prsice.md) |
 | PRS-CSx | `chiomab/prscsx:v1.4` | Bayesian continuous shrinkage | [prscsx](docs/tool_pages/prscsx.md) |
 | SDPRX | `chiomab/sdprx:v1.2` | Nonparametric Bayesian mixture | [sdprx](docs/tool_pages/sdprx.md) |
-| TL-PRS | `chiomab/tl-prs:v1.4` | Transfer learning | [tl-prs](docs/tool_pages/tl-prs.md) |
+| TL-PRS | `chiomab/tl-prs:v1.5` | Transfer learning | [tl-prs](docs/tool_pages/tl-prs.md) |
 | XPASS / XPASS+ | `chiomab/xpass:v1.5` | Bayesian hierarchical | [xpass](docs/tool_pages/xpass-xpass_plus.md) |
 | BridgePRS | `chiomab/bridgeprs:v1.7` | Bayesian ridge regression | [bridgeprs](docs/tool_pages/bridgeprs.md) |
 | JointPRS | `chiomab/jointprs:v1.2` | Multi-population Bayesian | [jointprs](docs/tool_pages/jointprs.md) |
