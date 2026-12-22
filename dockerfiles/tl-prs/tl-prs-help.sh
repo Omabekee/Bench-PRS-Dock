@@ -1,5 +1,5 @@
 #!/bin/sh
-# /usr/local/bin/tl-prs-help - usage helper (default CMD of chiomab/tl-prs:v1.4)
+# /usr/local/bin/tl-prs-help - usage helper (default CMD of chiomab/tl-prs:v1.5)
 # Description/inputs quoted verbatim from the TL-PRS README (github.com/ZhangchenZhao/TLPRS).
 cat <<'EOF'
 ==================================================================
@@ -28,18 +28,20 @@ RUN - bundled runner (run_tlprs.R; arg-driven; TL_PRS() then plink --score)
       <train> <test> <base_ss> <target_ss> \
       <LDblocks> <plink_bin> \
       <geno_for_score> <pheno_for_score> <out_prefix>
+    Ytype     : C (continuous) or B (binary)
+    LDblocks  : EUR.hg19, AFR.hg19 or ASN.hg19 (European, African or Asian, hg19)
     plink_bin : /usr/local/bin/plink
     writes    : <out>_best.beta.txt (SNP A1 beta) + plink-scored profile
 
 EXAMPLE  (bind-mount your data)
   docker run --rm \
     -v /path/data:/data -v "$PWD/out":/work \
-    chiomab/tl-prs:v1.4 \
+    chiomab/tl-prs:v1.5 \
     Rscript /usr/local/bin/run_tlprs.R \
-      /data/pheno.ped Covar Y binary \
+      /data/pheno.ped Covar Y B \
       /data/train /data/test \
       /data/EUR_base_ss.txt /data/AFR_target_ss.txt \
-      EUR /usr/local/bin/plink \
+      AFR.hg19 /usr/local/bin/plink \
       /data/AFR_geno /data/AFR_pheno.txt /work/tlprs
 
 RUN - native TLPRS R API  (see the TL-PRS README)
@@ -48,10 +50,10 @@ RUN - native TLPRS R API  (see the TL-PRS README)
             sum_stats_file, target_sumstats_file, LDblocks, outfile, cluster)
 
 SELF-CHECK (verify the image's internal dependencies)
-  docker run --rm chiomab/tl-prs:v1.4 goss -g /goss.yaml validate
+  docker run --rm chiomab/tl-prs:v1.5 goss -g /goss.yaml validate
 
 TOOL      TL-PRS  ·  https://github.com/ZhangchenZhao/TLPRS  ·  R 4.1.2, plink 1.9
-IMAGE     chiomab/tl-prs:v1.4
+IMAGE     chiomab/tl-prs:v1.5
 MAINTAINER  Chioma Oselu  <chiomabonyido@gmail.com>  - questions / issues
           (upstream TL-PRS: Zhangchen Zhao <zczhao@umich.edu>)
 ==================================================================

@@ -10,7 +10,7 @@ internal dependencies. The `RepoDigest` is the immutable content reference - `do
 | PRSice-2 | `chiomab/prsice:v1.3` | rocker/r-ver:4.1.2 | C++ / R | Clumping + p-value thresholding (C+T) | data.table, ggplot2 |
 | PRS-CSx | `chiomab/prscsx:v1.4` | python:3.8-slim | Python | Bayesian continuous shrinkage (multi-ancestry) | numpy, scipy, h5py, PLINK 1.9 |
 | SDPRX | `chiomab/sdprx:v1.2` | continuumio/miniconda3 | Python | Nonparametric Bayesian mixture | numpy, scipy, pandas, joblib, PLINK 1.9 |
-| TL-PRS | `chiomab/tl-prs:v1.4` | ubuntu:22.04 (R 4.1.2) | R | Transfer learning | TLPRS, lassosum, data.table, PLINK 1.9 |
+| TL-PRS | `chiomab/tl-prs:v1.5` | ubuntu:22.04 (R 4.1.2) | R | Transfer learning | TLPRS, lassosum, data.table, PLINK 1.9 |
 | XPASS / XPASS+ | `chiomab/xpass:v1.5` | ubuntu:22.04 (R 4.1.2) | R | Bayesian hierarchical (shared + population-specific effects) | XPASS, data.table, RhpcBLASctl, ieugwasr, PLINK 1.9 |
 | BridgePRS | `chiomab/bridgeprs:v1.7` | ubuntu:22.04 (R 4.1.2) | R / bash | Bayesian ridge regression (three-stage) | BEDMatrix, glmnet, MASS, data.table, PLINK 1.9 |
 | JointPRS | `chiomab/jointprs:v1.2` | python:3.8-slim | Python | Multi-population Bayesian with genetic correlation | numpy, scipy, h5py, PLINK 2.0 |
@@ -29,7 +29,7 @@ Built from pinned inputs (base image digest, package archive snapshot, locked pa
 | `chiomab/prsice:v1.3` | `sha256:4bae5e8456948f954cf17107f3f6523607f1238ff64af6d09562d23900838223` |
 | `chiomab/prscsx:v1.4` | `sha256:089de9ae32809db29f43aee7fd3a4090882e79f942e48ddd702d4069191c31fb` |
 | `chiomab/sdprx:v1.2` | `sha256:f4888f102ecff857ae5d1393af3330fbca4fa92cc68957f8586964fec8bb05b3` |
-| `chiomab/tl-prs:v1.4` | `sha256:22cacfbc91b3dd89f5b12d70ba80496d64a196f9f3205dbc7ee005de2f49aa51` |
+| `chiomab/tl-prs:v1.5` | `sha256:ee4021ff20d806eca5d03004ef3195306c13f395a9ae65307421bd5002eb191b` |
 | `chiomab/xpass:v1.5` | `sha256:3e722bebf09ef36468af0fae6ea5793cd56bfe50d744dda2605d156b4c70f138` |
 | `chiomab/bridgeprs:v1.7` | `sha256:5534d0e597fcd3d5f3cd2a752ebe26450d1f4b787a9cee6dd0f3e61143204758` |
 | `chiomab/jointprs:v1.2` | `sha256:c158141998cef0c877d3278c1f96e67fb28e3549f9fcb47fbacbe50738a868b5` |

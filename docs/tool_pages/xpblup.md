@@ -37,6 +37,13 @@ docker run --rm \
     --snplist=/data/snps.txt --outdir=/work --outprefix=xpblup
 ```
 
+## Passing tool parameters
+The image does not change how the tool works. You can use any option listed in the tool's own documentation.
+
+To use an option, add it to the `xpblup.sh` command in the docker run call, the same way you would type it without Docker.
+
+The Usage command above already uses every option `xpblup.sh` accepts.
+
 ## Self-check
 ```bash
 docker run --rm chiomab/xpblup:v1.2 goss -g /goss.yaml validate
