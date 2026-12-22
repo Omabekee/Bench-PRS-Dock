@@ -47,7 +47,7 @@ The Usage command above runs `run_ctsleb.R`, a script added to this image that r
 # 1. Copy the script out of the image
 docker run --rm --entrypoint cat chiomab/ctsleb:v2.1 /usr/local/bin/run_ctsleb.R > run_ctsleb.R
 
-# 2. Edit the SetParamsFarm() line (line 69) to read:
+# 2. Edit the SetParamsFarm() line to read:
 #    PRS_farm <- SetParamsFarm(plink19_exec = plink19_exec, plink2_exec = plink2_exec, threads = 4)
 
 # 3. Run your copy
